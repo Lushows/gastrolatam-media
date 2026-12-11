@@ -26,6 +26,7 @@
   /* ancho completo aunque Hotmart meta el bloque en una columna con padding */
   width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:0;
 }
+html { overflow-x:hidden }
 #gl-venta .gl-in { overflow-x:hidden; overflow-x:clip }
 #gl-venta *, #gl-venta *::before, #gl-venta *::after { box-sizing:border-box; margin:0; padding:0 }
 #gl-venta img, #gl-venta video { display:block; max-width:100%; height:auto }
@@ -117,17 +118,30 @@
 
 /* =============================== 1 · HERO =============================== */
 #gl-venta .hero { position:relative; isolation:isolate; overflow:hidden; color:var(--claro); padding:0 }
-#gl-venta .hero-foto { position:absolute; left:0; top:0; width:100%; z-index:-1 }
-#gl-venta .hero-foto img { width:100% }
-#gl-venta .hero-foto::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,21,51,.6) 0, rgba(11,21,51,0) 16%, rgba(11,21,51,0) 46%, rgba(11,21,51,.8) 76%, var(--noche) 98%) }
-#gl-venta .hero-in { max-width:1200px; margin:0 auto; padding:18px var(--pad) 56px; position:relative }
+/* la foto va completa (sin recortar) y se funde con el azul; .hero-esc copia su caja para ubicar la pantalla y el semáforo en % de la foto */
+#gl-venta .hero-foto, #gl-venta .hero-esc { position:absolute; left:0; top:0; width:100%; aspect-ratio:896/1152 }
+#gl-venta .hero-foto { z-index:-1 }
+#gl-venta .hero-foto img { width:100%; height:100%; object-fit:cover }
+#gl-venta .hero-foto::after { content:""; position:absolute; inset:-1px; background:var(--grano), linear-gradient(180deg, rgba(11,21,51,.62) 0, rgba(11,21,51,0) 16%, rgba(11,21,51,0) 56%, rgba(11,21,51,.78) 79%, var(--noche) 96%) }
+#gl-venta .hero-esc { z-index:0; pointer-events:none }
+#gl-venta .hero-pantalla { position:absolute; left:41%; top:59.5%; width:56%; transform:rotate(-3deg); transform-origin:30% 50% }
+#gl-venta .hero-pantalla .ventana { border-radius:10px; box-shadow:0 0 0 1px rgba(255,255,255,.5), 0 26px 60px rgba(3,7,22,.62), 0 6px 16px rgba(3,7,22,.4) }
+#gl-venta .hero-pantalla .ventana .bv { height:20px; padding:0 8px; gap:4px; font-size:8.5px }
+#gl-venta .hero-pantalla .ventana .bv i { width:6px; height:6px }
+#gl-venta .hero-sems { position:absolute; right:3.5%; top:21%; display:flex; flex-direction:column; align-items:flex-end; gap:7px }
+#gl-venta .hero-sems .sem { font-size:12.5px; padding:5px 11px 5px 9px; gap:6px; box-shadow:0 10px 24px rgba(3,7,22,.45); transition:opacity .45s var(--ease-out), transform .45s var(--ease-out), box-shadow .45s var(--ease-out) }
+#gl-venta .hero-sems .sem .ico { width:12px; height:12px }
+#gl-venta .hero-sems[data-paso] .sem { opacity:.42; transform:scale(.94) }
+#gl-venta .hero-sems[data-paso="1"] .sem.r, #gl-venta .hero-sems[data-paso="2"] .sem.a, #gl-venta .hero-sems[data-paso="3"] .sem.v { opacity:1; transform:scale(1.08) }
+#gl-venta .hero-sems[data-paso="3"] .sem.v { box-shadow:0 0 0 4px rgba(98,211,148,.28), 0 12px 28px rgba(3,7,22,.45) }
+#gl-venta .hero-in { max-width:1200px; margin:0 auto; padding:18px var(--pad) 48px; position:relative; z-index:1 }
+#gl-venta .hero-txt { margin-top:calc(100vw * 1.2857 * .925 - 74px) }
+#gl-venta .solo-esc { display:none }
 #gl-venta .barra-top { display:flex; justify-content:space-between; align-items:center; min-height:56px }
 #gl-venta .marca { font-weight:800; font-size:20px; letter-spacing:-.02em; color:#fff; line-height:1 }
 #gl-venta .marca span { color:var(--ambar) }
 #gl-venta .sello { display:flex; align-items:center; gap:10px; color:#fff; font-size:13.5px; line-height:1.25; text-align:left }
 #gl-venta .sello b { font-weight:800; font-size:24px; color:var(--ambar); letter-spacing:-.03em }
-/* vidrio (regla de marca para texto sobre foto): velo noche .30 + desenfoque 38 px */
-#gl-venta .vidrio { position:relative; margin-top:36vw; border-radius:26px; background:rgba(11,21,51,.30); -webkit-backdrop-filter:blur(38px) saturate(1.15); backdrop-filter:blur(38px) saturate(1.15); padding:26px 20px 24px; box-shadow:inset 0 0 0 1px rgba(170,185,230,.28) }
 #gl-venta .hero h1 { color:#fff; font-size:var(--t-display); line-height:.94; letter-spacing:-.045em; margin-bottom:18px }
 #gl-venta .hero h1 em { color:var(--ambar) }
 #gl-venta .hero .sub { font-size:17.5px; line-height:1.5; color:#dde4f5; margin-bottom:24px; max-width:34ch }
@@ -136,10 +150,9 @@
 #gl-venta .hero .confianza { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; font-size:14px; color:var(--claro) }
 #gl-venta .hero .confianza span { display:inline-flex; align-items:center; gap:7px }
 #gl-venta .hero .confianza .ico { color:var(--ambar); width:16px; height:16px; stroke-width:3 }
-#gl-venta .hero-ticket { display:none }
 
 /* =============================== 2 · VIDEO =============================== */
-#gl-venta .cine { padding-top:12px }
+#gl-venta .cine { padding-top:12px; margin-top:-1px }
 #gl-venta .cine-cab { max-width:640px; margin-bottom:28px }
 #gl-venta .reproductor { position:relative; overflow:hidden; background:#060b1f; isolation:isolate }
 #gl-venta .reproductor video { width:100%; height:100%; object-fit:cover }
@@ -154,10 +167,6 @@
 }
 #gl-venta .reproductor.sonando .play { opacity:0; pointer-events:none }
 #gl-venta .cine-h { border-radius:var(--r); aspect-ratio:16/9; box-shadow:0 40px 90px rgba(0,0,0,.45) }
-#gl-venta .cine-v { display:block; width:min(300px, 76vw); margin:0 auto 34px; aspect-ratio:9/16; border-radius:34px; box-shadow:0 0 0 10px #05091a, 0 30px 70px rgba(0,0,0,.5) }
-#gl-venta .cine-h-lbl { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 12px; color:#fff; font-weight:700 }
-#gl-venta .cine-h-lbl span { color:var(--claro2); font-weight:500; font-size:var(--t-small) }
-#gl-venta .cine-pie { margin-top:16px }
 
 /* =============================== 3 · DOLORES =============================== */
 #gl-venta .dolores { display:grid; gap:40px }
@@ -276,10 +285,53 @@
 #gl-venta .preguntas-v { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px }
 #gl-venta .preguntas-v span { font-size:14px; padding:6px 11px; border-radius:999px; background:var(--hueso); color:var(--tinta) }
 #gl-venta .tres .wa { margin-top:16px }
-#gl-venta .extra { display:grid; gap:28px; margin-top:18px; padding:30px 22px; border-radius:30px; background:var(--grano), var(--noche2); color:var(--claro) }
-#gl-venta .extra h3 { color:#fff; font-size:clamp(26px, 2.8vw, 38px); line-height:1.04; letter-spacing:-.03em; margin-bottom:12px }
-#gl-venta .extra h3 span { color:var(--ambar); white-space:nowrap }
+#gl-venta .extra { display:grid; gap:30px; margin-top:18px; padding:30px 20px; border-radius:30px; background:var(--grano), var(--noche2); color:var(--claro); scroll-margin-top:20px }
+#gl-venta .extra > * { min-width:0 }
+#gl-venta .extra .etq { display:inline-block; font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ambar); margin-bottom:14px }
+#gl-venta .extra h3 { color:#fff; font-size:clamp(28px, 3vw, 42px); line-height:1.04; letter-spacing:-.03em; margin-bottom:16px }
+#gl-venta .extra h3 span { color:var(--ambar); display:block }
 #gl-venta .extra p { font-size:16.5px; max-width:48ch }
+#gl-venta .extra .clave { font-size:18px; line-height:1.45; color:#fff; padding:14px 16px; border-radius:14px; background:rgba(232,169,79,.13); box-shadow:inset 3px 0 0 var(--ambar) }
+#gl-venta .extra .clave b { color:var(--ambar-h); font-weight:700 }
+#gl-venta .como-bump { display:grid; gap:12px; margin-top:22px }
+#gl-venta .como-bump li { display:grid; grid-template-columns:30px 1fr; gap:12px; align-items:start; font-size:16px; line-height:1.45 }
+#gl-venta .como-bump li > b { width:30px; height:30px; border-radius:50%; background:var(--ambar); color:var(--noche); font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center }
+#gl-venta .como-bump i { font-style:normal; color:#fff; font-weight:600 }
+#gl-venta .como-bump span b { color:#fff; font-weight:800 }
+#gl-venta .bump-mock { display:block; position:relative; background:#fff; color:var(--tinta); border:1.5px solid #4f9e6c; border-radius:12px; overflow:hidden; cursor:pointer; box-shadow:0 24px 50px rgba(3,7,22,.35) }
+#gl-venta .bm-cab { display:block; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:#6b7390; padding:10px 14px; background:#f4f5f8; border-bottom:1px solid #e4e6ee }
+#gl-venta .bm-cuerpo { display:flex; gap:14px; padding:14px }
+#gl-venta .bm-mini { flex:none; width:58px }
+#gl-venta .bm-mini img { width:58px; border-radius:6px }
+#gl-venta .bm-cuerpo b { display:block; font-size:16px; line-height:1.25; font-weight:700 }
+#gl-venta .bm-cuerpo small { display:block; font-size:14px; line-height:1.4; color:#5b6380; margin-top:4px }
+#gl-venta .bm-cuerpo strong { display:block; font-size:18px; font-weight:800; margin-top:6px }
+#gl-venta .bm-casilla { position:relative; display:flex; align-items:center; gap:10px; padding:13px 14px; background:#e6f5eb; border-top:1px solid #cfe8d7; font-size:16px; font-weight:600; color:#1d3b2a }
+#gl-venta .bm-casilla input { position:absolute; opacity:0; width:1px; height:1px }
+#gl-venta .bm-box { flex:none; width:24px; height:24px; border-radius:6px; border:2px solid #4f9e6c; background:#fff; display:flex; align-items:center; justify-content:center; transition:background-color .2s ease }
+#gl-venta .bm-box .ico { width:15px; height:15px; stroke-width:3.4; color:#fff; opacity:0; transform:scale(.6); transition:opacity .2s ease, transform .25s var(--ease-out) }
+#gl-venta .bm-casilla input:checked + .bm-box { background:#2f8a55; border-color:#2f8a55 }
+#gl-venta .bm-casilla input:checked + .bm-box .ico { opacity:1; transform:none }
+#gl-venta .bm-casilla input:focus-visible + .bm-box { outline:3px solid var(--ambar); outline-offset:2px }
+#gl-venta .cuenta { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.15fr); align-items:stretch; gap:6px; margin-top:18px }
+#gl-venta .cuenta > div { border-radius:14px; padding:12px 8px; text-align:center; background:rgba(255,255,255,.07); display:flex; flex-direction:column; justify-content:center; transition:opacity .3s ease, background-color .3s ease }
+#gl-venta .cuenta > div span { font-size:12.5px; line-height:1.25; color:var(--claro2) }
+#gl-venta .cuenta > div b { font-size:clamp(20px, 2.2vw, 28px); font-weight:800; letter-spacing:-.03em; color:#fff; margin-top:4px; font-variant-numeric:tabular-nums }
+#gl-venta .cuenta > i { align-self:center; font-style:normal; font-weight:800; font-size:22px; color:var(--ambar) }
+#gl-venta .cuenta .ct { background:var(--ambar) }
+#gl-venta .cuenta .ct span { color:rgba(11,21,51,.78) }
+#gl-venta .cuenta .ct b { color:var(--noche) }
+#gl-venta .cuenta.sin .cg { opacity:.35 }
+#gl-venta .cuenta.sin .cg b { text-decoration:line-through }
+#gl-venta .cuenta-nota { font-size:13.5px !important; color:var(--claro2); margin-top:10px }
+#gl-venta .bump-nota a { color:var(--ambar-tx); font-weight:700 }
+#gl-venta .ticket .l.opc { font-size:13px; color:#5c6480; margin-top:12px }
+/* encabezado: el semáforo entra uno por uno y la pantalla flota apenas */
+@keyframes gl-sem-in { from { opacity:0; transform:translateX(14px) scale(.9) } }
+@keyframes gl-flotar { 50% { transform:translateY(-7px) } }
+#gl-venta .js .hero-sems .sem { animation:gl-sem-in .55s var(--ease-out) backwards }
+#gl-venta .js .hero-sems .sem.v { animation-delay:.35s } #gl-venta .js .hero-sems .sem.a { animation-delay:.5s } #gl-venta .js .hero-sems .sem.r { animation-delay:.65s }
+#gl-venta .js .hero-pantalla .ventana { animation:gl-flotar 7s ease-in-out 1.2s infinite }
 #gl-venta .guias { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px }
 #gl-venta .guia img { width:100%; aspect-ratio:642/909; border-radius:12px; transition:transform .35s var(--ease-out) }
 @media (hover:hover) and (pointer:fine) { #gl-venta .guia:hover img { transform:translateY(-6px) rotate(-1.2deg) } }
@@ -422,28 +474,25 @@
 @media (min-width:1000px) {
   #gl-venta { --pad:48px; --sec:150px; --t-body:18px }
   /* hero asimétrico: foto completa a la derecha, titular grande sobre el azul */
-  #gl-venta .hero { min-height:0 }
-  #gl-venta .hero-foto { left:auto; right:0; width:auto; height:100% }
-  #gl-venta .hero-foto img { width:auto; height:100%; max-width:none }
-  #gl-venta .hero-foto::after { background:linear-gradient(90deg, var(--noche) 0, rgba(11,21,51,.55) 22%, rgba(11,21,51,0) 52%), linear-gradient(180deg, rgba(11,21,51,.45) 0, rgba(11,21,51,0) 22%, rgba(11,21,51,0) 62%, var(--noche) 100%) }
-  #gl-venta .hero-in { padding:30px var(--pad) 210px }
-  #gl-venta .vidrio { margin-top:72px; padding:0; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; border-radius:0; max-width:760px }
+  /* hero asimétrico: foto completa a la derecha, fundida con el azul por los cuatro lados */
+  #gl-venta .hero { min-height:860px }
+  #gl-venta .hero-foto, #gl-venta .hero-esc { left:auto; right:max(0px, calc((100% - 1480px) / 2)); top:0; bottom:0; width:auto; height:100% }
+  #gl-venta .hero-foto::after { background:var(--grano), linear-gradient(90deg, var(--noche) 0, rgba(11,21,51,.72) 17%, rgba(11,21,51,0) 44%, rgba(11,21,51,0) 86%, var(--noche) 100%), linear-gradient(180deg, rgba(11,21,51,.5) 0, rgba(11,21,51,0) 18%, rgba(11,21,51,0) 68%, var(--noche) 96%) }
+  #gl-venta .hero-pantalla { left:27%; top:59%; width:68% }
+  #gl-venta .hero-pantalla .ventana { border-radius:14px }
+  #gl-venta .hero-pantalla .ventana .bv { height:30px; padding:0 13px; gap:6px; font-size:12.5px }
+  #gl-venta .hero-pantalla .ventana .bv i { width:9px; height:9px }
+  #gl-venta .hero-sems { right:6%; top:22%; gap:10px }
+  #gl-venta .hero-sems .sem { font-size:15.5px; padding:8px 16px 8px 13px; gap:8px }
+  #gl-venta .hero-sems .sem .ico { width:15px; height:15px }
+  #gl-venta .hero-in { padding:30px var(--pad) 72px; min-height:860px; display:flex; flex-direction:column }
+  #gl-venta .hero-txt { margin:auto 0; padding-top:24px; max-width:700px }
+  #gl-venta .hero h1 { font-size:clamp(66px, 6.7vw, 96px) }
   #gl-venta .hero .sub { font-size:21px; max-width:30ch }
-  #gl-venta .hero-ticket { display:block; position:absolute; right:calc(var(--pad) + 70px); top:92px; width:250px; perspective:900px }
-  #gl-venta .hero-ticket .inclina { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(4deg); transition:transform .5s var(--ease-out) }
-  #gl-venta .hero-ticket .ticket { font-size:13.5px }
-  #gl-venta .hero-ticket .estado { display:flex; justify-content:center; margin-top:14px }
-  #gl-venta .js .hero-ticket .ticket { animation:gl-imprime 1.2s .35s steps(16, end) both }
-  /* el video se monta sobre el borde del hero */
-  #gl-venta .cine { padding-top:0 }
-  #gl-venta .cine .col { margin-top:-160px; position:relative; z-index:3 }
-  #gl-venta .cine-v { display:none }
-  #gl-venta .cine-cab { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; max-width:none; margin-top:56px }
+  #gl-venta .solo-esc { display:inline }
+  #gl-venta .cine-cab { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; max-width:none; margin-bottom:44px }
   #gl-venta .cine-cab h2 { margin:0 }
   #gl-venta .cine-cab p { max-width:44ch; margin:0 }
-  #gl-venta .cine-h-lbl { display:none }
-  #gl-venta .cine-orden { display:flex; flex-direction:column-reverse }
-  #gl-venta .cine-orden .cine-cab { margin:56px 0 0 }
   #gl-venta .cine-h .play { flex-direction:row-reverse; align-items:flex-end; justify-content:flex-start; padding:40px }
   #gl-venta .cine-h .play .boton { width:108px; height:108px }
   #gl-venta .cine-h .play .lbl { margin-bottom:34px; font-size:17px; padding:9px 16px }
@@ -459,7 +508,8 @@
   #gl-venta .pieza { grid-template-columns:1fr 1.2fr; gap:56px; padding:64px; align-items:center }
   #gl-venta .bloque { padding:44px }
   #gl-venta .tres { padding:44px; gap:48px }
-  #gl-venta .extra { grid-template-columns:1fr 1.5fr; gap:56px; padding:56px; align-items:center }
+  #gl-venta .extra { grid-template-columns:1.05fr 1fr; gap:40px 64px; padding:56px; align-items:center }
+  #gl-venta .extra .guias { grid-column:1 / -1; margin-top:12px }
   #gl-venta .cinta { margin:0 calc(var(--pad) * -1) 48px }
   #gl-venta .mosaico { grid-template-columns:repeat(3, minmax(0,1fr)); grid-auto-rows:280px; gap:16px }
   #gl-venta .negocio, #gl-venta .negocio.grande { aspect-ratio:auto }
@@ -504,15 +554,28 @@
 
 
 <header class="hero noche">
-  <div class="hero-foto"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027585/hero.webp" width="896" height="1152" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="hero-foto"><img src="https://cdn.jsdelivr.net/gh/Lushows/gastrolatam-media@0e3152e9d0ffcfe1f71d88faee7987b412dbbefd/hero-dueno.webp" width="896" height="1152" alt="Dueño de restaurante revisando los costos de su carta en el portátil" fetchpriority="high" decoding="async"></div>
+  <div class="hero-esc" aria-hidden="true">
+    <div class="hero-sems" id="gl-hsems">
+      <span class="sem v"><svg class="ico"><use href="#gl-check"/></svg>Sano</span>
+      <span class="sem a"><svg class="ico"><use href="#gl-alerta"/></svg>Cuidado</span>
+      <span class="sem r"><svg class="ico"><use href="#gl-x"/></svg>Pierde plata</span>
+    </div>
+    <div class="hero-pantalla">
+      <div class="ventana">
+        <div class="bv"><i></i><i></i><i></i><span>Calculadora_de_Costos_GastroLatam_v2.1.xlsx</span></div>
+        <img src="https://static-public.pages.hotmart.com/uploads/media/file/11027586/captura-ceviche.webp" width="1264" height="783" alt="" decoding="async">
+      </div>
+    </div>
+  </div>
   <div class="hero-in">
     <div class="barra-top">
       <div class="marca">Gastro<span>Latam</span></div>
       <div class="sello"><b>+500</b><span>calculadoras<br>vendidas</span></div>
     </div>
-    <div class="vidrio">
+    <div class="hero-txt">
       <h1>Deja de poner precios <em>a ojo.</em></h1>
-      <p class="sub">Una <b>calculadora de costos en Excel</b> para restaurantes que te dice, plato por plato, si ganas, si vas justo o si pierdes plata. Con el precio sugerido y el mínimo para no perder.</p>
+      <p class="sub">Una <b>calculadora de costos en Excel</b> que te dice, plato por plato, si ganas, si vas justo o si pierdes plata.<span class="solo-esc"> Con el precio sugerido y el mínimo para no perder.</span></p>
       <div class="compra">
         <a class="cta" href="https://pay.hotmart.com/S108900889J?checkoutMode=10">Quiero mi calculadora <svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg></a>
         <div class="precio-l"><b>US$10</b>pago único</div>
@@ -523,19 +586,6 @@
         <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Funciona en el celular</span>
       </div>
     </div>
-    <div class="hero-ticket" aria-hidden="true">
-      <div class="inclina ticket-sombra">
-        <div class="ticket" data-ui>
-          <div class="tt">Comanda · Tinto</div>
-          <div class="l"><span>Café y azúcar</span><i></i><span>0,22</span></div>
-          <div class="l"><span>Arriendo y gastos</span><i></i><span>1,50</span></div>
-          <div class="l"><span>Precio de venta</span><i></i><span>0,75</span></div>
-          <div class="sep"></div>
-          <div class="tot r"><span>Por cada taza</span><span>−0,97</span></div>
-          <div class="estado"><span class="sem r"><svg class="ico"><use href="#gl-x"/></svg>Pierde plata</span></div>
-        </div>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -543,27 +593,16 @@
 
 
 <section class="sec noche cine" id="gl-video" aria-labelledby="gl-t-video">
-  <div class="col cine-orden">
+  <div class="col">
     <div class="cine-cab" data-r>
       <h2 id="gl-t-video">Mírala funcionar.</h2>
       <p class="lead">En menos de tres minutos ves cómo el tinto pasa de perder plata a verde, cómo se mide la merma del pescado y cómo se lee toda tu carta en una pantalla.</p>
     </div>
-    <div>
-      
-      <div class="reproductor cine-v" data-r>
-        <video preload="none" playsinline poster="https://static-public.pages.hotmart.com/uploads/media/file/11027571/reel-poster.jpg" width="720" height="1280" aria-label="Demo corta de la calculadora, 50 segundos, con voz">
-          <source src="https://cdn.jsdelivr.net/gh/Lushows/gastrolatam-media@main/demo-reel.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="play"><span class="boton"><svg aria-hidden="true"><use href="#gl-play"/></svg></span><span class="lbl">Ver la demo · 50 s</span></button>
-      </div>
-      <p class="cine-h-lbl">La demo completa <span>2:51 · con voz</span></p>
-      
-      <div class="reproductor cine-h">
-        <video preload="none" playsinline poster="https://static-public.pages.hotmart.com/uploads/media/file/11027570/intro-poster.jpg" width="1920" height="1080" aria-label="Demo completa de la Calculadora de Costos, 2 minutos 51 segundos, con voz">
-          <source src="https://cdn.jsdelivr.net/gh/Lushows/gastrolatam-media@main/demo-intro.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="play"><span class="boton"><svg aria-hidden="true"><use href="#gl-play"/></svg></span><span class="lbl">Ver la demo completa · 2:51</span></button>
-      </div>
+    <div class="reproductor cine-h" data-r>
+      <video preload="none" playsinline poster="https://static-public.pages.hotmart.com/uploads/media/file/11027570/intro-poster.jpg" width="1920" height="1080" aria-label="Demo de la Calculadora de Costos, 2 minutos 51 segundos, con voz">
+        <source src="https://cdn.jsdelivr.net/gh/Lushows/gastrolatam-media@main/demo-intro.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="play"><span class="boton"><svg aria-hidden="true"><use href="#gl-play"/></svg></span><span class="lbl">Ver la demo · 2:51 · con voz</span></button>
     </div>
   </div>
 </section>
@@ -762,10 +801,34 @@
       </div>
     </div>
 
-    <article class="extra" data-r>
-      <div>
-        <h3>Guías por tipo de negocio <span>+ US$5</span></h3>
-        <p>Extra opcional en la página de pago. Si tienes cafetería, hamburguesería o bar, o haces tus propias salsas, marca la casilla y te llevas las cuatro guías del Módulo 5. Si no la marcas, no se cobra.</p>
+    <article class="extra" id="gl-guias" data-r>
+      <div class="extra-txt">
+        <span class="etq">Extra opcional · al pagar</span>
+        <h3>4 guías por tipo de negocio. <span>US$5 por las cuatro.</span></h3>
+        <p class="clave">No es US$5 cada una: <b>las 4 guías vienen juntas en un solo paquete</b> y pagas US$5 en total.</p>
+        <ol class="como-bump">
+          <li><b>1</b><span>Tocas <i>«Quiero mi calculadora»</i>.</span></li>
+          <li><b>2</b><span>En la página de pago de Hotmart aparece la casilla <i>«Añadir a la compra»</i>.</span></li>
+          <li><b>3</b><span>Si la marcas, pagas <b>US$15</b> y recibes todo. Si no, pagas <b>US$10</b> y recibes la calculadora con el kit.</span></li>
+        </ol>
+      </div>
+      <div class="extra-der">
+        <label class="bump-mock" for="gl-bump">
+          <span class="bm-cab">Así se ve en la página de pago</span>
+          <span class="bm-cuerpo">
+            <span class="bm-mini" aria-hidden="true"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027573/guia-barista.webp" width="360" height="510" alt="" loading="lazy" decoding="async"></span>
+            <span><b>Guías por Tipo de Negocio · GastroLatam</b><small>Barista, Hamburguesería, Salsas y Coctelería. Las 4 juntas.</small><strong>US$5</strong></span>
+          </span>
+          <span class="bm-casilla"><input type="checkbox" id="gl-bump" checked><span class="bm-box" aria-hidden="true"><svg class="ico"><use href="#gl-check"/></svg></span>Añadir a la compra</span>
+        </label>
+        <div class="cuenta" id="gl-cuenta" aria-live="polite">
+          <div><span>Calculadora + kit</span><b>US$10</b></div>
+          <i aria-hidden="true">+</i>
+          <div class="cg"><span>Las 4 guías</span><b>US$5</b></div>
+          <i aria-hidden="true">=</i>
+          <div class="ct"><span>Pagas en total</span><b id="gl-cuenta-tot">US$15</b></div>
+        </div>
+        <p class="cuenta-nota">Toca la casilla para ver la diferencia. Hotmart te muestra el valor en tu moneda.</p>
       </div>
       <div class="guias">
         <div class="guia"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027573/guia-barista.webp" width="360" height="510" alt="Portada de la guía Barista Rentable" loading="lazy" decoding="async"><b>Barista Rentable</b><span>Cuánto te cuesta cada taza y a cuánto venderla.</span></div>
@@ -883,6 +946,7 @@
           <div class="l"><span>Garantía</span><i></i><span class="ok">7 días</span></div>
           <div class="sep"></div>
           <div class="tot"><span>Pago único<small>sin mensualidades</small></span><span>US$10</span></div>
+          <div class="l opc"><span>Opcional: las 4 guías juntas</span><i></i><span>+US$5</span></div>
           <div class="pie-t">El pago lo procesa Hotmart.</div>
         </div>
       </div>
@@ -892,7 +956,7 @@
           <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Pago seguro con Hotmart</span>
           <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Acceso inmediato</span>
         </div>
-        <p class="bump-nota"><b>¿Cafetería, hamburguesería o bar?</b> En la página de pago puedes sumar las 4 guías por tipo de negocio por +US$5. Es opcional: si no marcas la casilla, no se cobra.</p>
+        <p class="bump-nota"><b>¿Quieres también las 4 guías?</b> Son <b>US$5 por las cuatro juntas</b>, no cada una. Las sumas con la casilla «Añadir a la compra» en la página de pago y pagas US$15 en total. <a href="#gl-guias">Ver qué traen</a></p>
         <div class="garantia">
           <div class="gsello"><b>7</b><span>días de<br>garantía</span></div>
           <div>
@@ -920,7 +984,8 @@
       <details><summary>¿Cómo y cuándo me llega?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Apenas se aprueba tu pago, Hotmart te envía un correo con el acceso. Entras al área de miembros, descargas la calculadora y los PDF y ves los videos. Si pagas en efectivo o por transferencia, el acceso llega cuando el pago se confirma.</p></div></details>
       <details><summary>¿Qué videos trae?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Un tutorial de 11:49 dividido en 8 capítulos, desde la bienvenida hasta leer los resultados y decidir, y 8 videos cortos de preguntas frecuentes: descargar y abrir, celular y Google Sheets, cambiar la moneda, qué celdas llenar, agregar un ingrediente, el semáforo, costos y gastos, y la foto del plato.</p></div></details>
       <details><summary>¿Es una suscripción?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>No. Pagas una sola vez US$10. Si corregimos o mejoramos la versión 2.1, subimos el archivo nuevo al área de miembros y lo descargas sin pagar de nuevo.</p></div></details>
-      <details><summary>¿Sirve para cafetería, bar o food truck?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Sí. Cada hoja es un producto: un plato, una bebida, un trago o un postre. Trae 30 hojas y la meta de costo la ajustas según tu negocio. Si quieres guías específicas, en la página de pago puedes sumar las guías por tipo de negocio (+US$5).</p></div></details>
+      <details><summary>¿Sirve para cafetería, bar o food truck?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Sí. Cada hoja es un producto: un plato, una bebida, un trago o un postre. Trae 30 hojas y la meta de costo la ajustas según tu negocio. Si quieres guías específicas, en la página de pago puedes sumar las 4 guías por tipo de negocio: US$5 por las cuatro.</p></div></details>
+      <details><summary>¿Las guías cuestan US$5 cada una?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>No. Las 4 guías (Barista Rentable, Hamburguesería Rentable, Salsas Seguras y Rentables y Coctelería Rentable) vienen juntas por <b>US$5 en total</b>. Se agregan marcando la casilla «Añadir a la compra» en la página de pago: pagas US$15 por la calculadora, el kit y las 4 guías. Si no la marcas, pagas US$10. Son opcionales: la calculadora sirve igual sin ellas.</p></div></details>
       <details><summary>¿Y si tengo una duda?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Todo está explicado dentro del área de miembros de Hotmart. Empieza por el Módulo 0, la guía de arranque. Si después te queda una duda puntual, escríbenos por WhatsApp; el botón abre el chat con un mensaje ya escrito.</p><p><a class="wa" href="https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#gl-wa"/></svg>Escríbenos por WhatsApp</a></p></div></details>
       <details><summary>¿Y si no me sirve?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Tienes 7 días de garantía. Pides el reembolso en Hotmart y te devuelven el 100 % de lo que pagaste.</p></div></details>
     </div>
@@ -960,5 +1025,5 @@
 
 </div>
 
-<script>!function(){"use strict";var e=document.getElementById("gl-venta");if(e){var t=function(e){return document.getElementById(e)},r=new URLSearchParams(location.search),n=r.get("sck")||r.get("src"),o="https://pay.hotmart.com/S108900889J?checkoutMode=10";n&&!/[?&]sck=/.test(o)&&(o+=(o.indexOf("?")<0?"?":"&")+"sck="+encodeURIComponent(n)),e.querySelectorAll("a.cta").forEach(function(e){e.href=o}),e.querySelectorAll("a.wa").forEach(function(e){e.href="https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20",e.target="_blank",e.rel="noopener"});var a=window.matchMedia("(prefers-reduced-motion: reduce)").matches,i="IntersectionObserver"in window,s=window.matchMedia("(hover: hover) and (pointer: fine)").matches,c=e.querySelector(".gl-in");if(i&&!a){c.classList.add("js");var l=.92*window.innerHeight,u=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.remove("pre"),u.unobserve(e.target))})},{rootMargin:"0px 0px -8% 0px"});e.querySelectorAll("[data-r], .imprime").forEach(function(e){e.getBoundingClientRect().top>l&&(e.classList.add("pre"),u.observe(e))}),e.querySelectorAll(".sec, .hero").forEach(function(e){var t=0;e.querySelectorAll("[data-r]").forEach(function(e){e.style.getPropertyValue("--d")||e.style.setProperty("--d",Math.min(70*t,280)+"ms"),t++})})}var d=t("gl-cifra");if(d&&i&&!a){var f=+d.getAttribute("data-fin"),v=new IntersectionObserver(function(e){if(e[0].isIntersecting){v.disconnect();var t=performance.now();!function e(r){var n=Math.max(0,Math.min(1,(r-t)/1500)),o=1-Math.pow(1-n,4);d.textContent="+"+Math.round(f*o),n<1&&requestAnimationFrame(e)}(t)}},{threshold:.6});d.getBoundingClientRect().top>window.innerHeight&&(d.textContent="+0",v.observe(d))}var g=t("gl-primer");if(g&&i){var m=new IntersectionObserver(function(e){e[0].isIntersecting&&(m.disconnect(),setTimeout(function(){g.classList.add("verde")},a?0:700))},{threshold:.8});m.observe(g)}e.querySelectorAll(".reproductor").forEach(function(t){var r=t.querySelector("video");t.querySelector(".play").addEventListener("click",function(){e.querySelectorAll(".reproductor video").forEach(function(e){e===r||e.paused||e.pause()}),t.classList.add("sonando"),r.controls=!0;var n=r.play();n&&n.catch&&n.catch(function(){})}),r.addEventListener("ended",function(){t.classList.remove("sonando"),r.controls=!1})});var h=e.querySelector(".hero-ticket .inclina"),p=e.querySelector(".hero");if(h&&s&&!a){var y=0,b=0,w=0,S=0,q=!1,x=function(){w+=.1*(y-w),S+=.1*(b-S),h.style.setProperty("--ry",w.toFixed(2)+"deg"),h.style.setProperty("--rx",S.toFixed(2)+"deg"),Math.abs(y-w)>.02||Math.abs(b-S)>.02?requestAnimationFrame(x):q=!1};p.addEventListener("pointermove",function(e){var t=p.getBoundingClientRect();y=14*((e.clientX-t.left)/t.width-.5),b=10*-((e.clientY-t.top)/t.height-.5),q||(q=!0,requestAnimationFrame(x))}),p.addEventListener("pointerleave",function(){y=0,b=0,q||(q=!0,requestAnimationFrame(x))})}var A=.2188,M=1.0305164319,E=.4718309859,C=2.5,L=A+M+E,I=t("gl-precio");if(I){var F=t("gl-rango");F.querySelector(".pista");F.style.setProperty("--corte",D(L).toFixed(4)),F.querySelector(".pista i").style.transform="scaleX("+D(L).toFixed(4)+")",t("gl-marca-min").style.left=100*D(1.8)+"%";var k=function(e){return e/C*100+"%"};t("gl-bc-ins").style.width=k(A),t("gl-bc-fij").style.width=k(M),t("gl-bc-fij").style.transform="translateX("+A/M*100+"%)",t("gl-bc-gas").style.width=k(E),t("gl-bc-gas").style.transform="translateX(264.7804975158585%)",t("gl-bc-gan").style.left=k(L),t("gl-bc-gan").style.width=k(C-L),t("gl-bc-per").style.width=k(L);var O=t("gl-sem"),j=t("gl-t-tot"),P=t("gl-msg"),X=t("gl-timbre"),R=t("gl-precio-num"),U=.75,B=0,$="r",H=function(e,t){e.querySelector("use").setAttribute("href",t)},z=function(r,n){var o,i,s,c=r-L,l=A/r;c<0?(o="r",i="Pierde plata",s="Este tinto pierde US$"+_(c)+" por cada uno que vendes: sube el precio o revisa la receta."):l<=.3?(o="v",i="Sano",s="Sano: los insumos son el "+Math.round(100*l)+" % del precio y te deja US$"+_(c)+" por taza. Verde no es rico: es que dejaste de perder."):l<=.35?(o="a",i="Cuidado",s="Cuidado: los insumos son el "+Math.round(100*l)+" % del precio."):(o="r",i="Revisar",s="Revisar: los insumos son el "+Math.round(100*l)+" % del precio."),O.className="sem "+o,O.querySelector("span").textContent=i,H(O.querySelector("svg"),"v"===o?"#gl-check":"a"===o?"#gl-alerta":"#gl-x"),function(e,t){if(cancelAnimationFrame(B),a)return R.textContent=_(t),void(U=t);var r=performance.now();!function n(o){var a=Math.max(0,Math.min(1,(o-r)/220)),i=1-Math.pow(1-a,3);U=e+(t-e)*i,R.textContent=_(U),a<1&&(B=requestAnimationFrame(n))}(r)}(U,r),t("gl-t-precio").textContent="US$"+_(r),j.className="tot "+(c<0?"r":"v"),t("gl-t-tot-l").textContent=c<0?"Pierdes por taza":"Te deja por taza",t("gl-t-tot-v").textContent=(c<0?"−":"+")+"US$"+_(c),P.className="sim-msg "+("v"===o?"v":"r"),t("gl-msg-t").textContent=s,H(P.querySelector("svg"),"v"===o?"#gl-check":"#gl-x");var u=c<0?"r":"v";if(u!==$){if(a||(j.classList.remove("reimprime"),j.offsetWidth,j.classList.add("reimprime")),"v"===u&&n&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}$=u}X.classList.toggle("ver","v"===u),F.querySelector(".pista b").style.transform="scaleX("+(1-D(r)).toFixed(4)+")",t("gl-bc-precio").style.transform="translateX("+k(r)+")",t("gl-bc-gan").style.transform="scaleX("+(c>0?c/(C-L):0).toFixed(4)+")",t("gl-bc-per").style.transform="scaleX("+(c<0?-c/L:0).toFixed(4)+")",I.setAttribute("aria-valuetext","US$"+_(r)+", "+i.toLowerCase()),e.querySelectorAll(".atajos button").forEach(function(e){e.setAttribute("aria-pressed",Math.abs(+e.getAttribute("data-p")-r)<.001?"true":"false")})},N=!1;if(I.addEventListener("input",function(){N=!0,z(+I.value,!0)}),e.querySelectorAll(".atajos button").forEach(function(e){e.addEventListener("click",function(){N=!0,I.value=e.getAttribute("data-p"),z(+I.value,!0)})}),z(+I.value,!1),i&&!a){var T=new IntersectionObserver(function(e){e[0].isIntersecting&&(T.disconnect(),setTimeout(function(){if(!N){var e=performance.now(),t=-1;!function r(n){if(!N){var o=Math.max(0,Math.min(1,(n-e)/1700)),a=o<.5?4*o*o*o:1-Math.pow(-2*o+2,3)/2,i=Math.round(20*(.75+1.05*a))/20;i!==t&&(I.value=i,z(i,!1),t=i),o<1&&requestAnimationFrame(r)}}(performance.now())}},800))},{threshold:.5});T.observe(I)}}var V=t("gl-flota");if(V&&p&&i){var G=!1,J=[],W=function(){var e=G&&0===J.length;V.classList.toggle("ver",e),V.querySelector("a").tabIndex=e?0:-1};new IntersectionObserver(function(e){G=!e[0].isIntersecting,W()}).observe(p);var Y=new IntersectionObserver(function(e){e.forEach(function(e){var t=J.indexOf(e.target);e.isIntersecting&&t<0&&J.push(e.target),!e.isIntersecting&&t>=0&&J.splice(t,1)}),W()},{threshold:.15});e.querySelectorAll(".precio .comprar, #gl-cierre, .pie").forEach(function(e){Y.observe(e)})}}function _(e){return(Math.round(100*Math.abs(e))/100).toFixed(2).replace(".",",")}function D(e){return(e-.5)/2}}();</script>
+<script>!function(){"use strict";var e=document.getElementById("gl-venta");if(e){var t=function(e){return document.getElementById(e)},r=new URLSearchParams(location.search),n=r.get("sck")||r.get("src"),a="https://pay.hotmart.com/S108900889J?checkoutMode=10";n&&!/[?&]sck=/.test(a)&&(a+=(a.indexOf("?")<0?"?":"&")+"sck="+encodeURIComponent(n)),e.querySelectorAll("a.cta").forEach(function(e){e.href=a}),e.querySelectorAll("a.wa").forEach(function(e){e.href="https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20",e.target="_blank",e.rel="noopener"});var o=window.matchMedia("(prefers-reduced-motion: reduce)").matches,i="IntersectionObserver"in window,s=(window.matchMedia("(hover: hover) and (pointer: fine)").matches,e.querySelector(".gl-in"));if(i&&!o){s.classList.add("js");var c=.92*window.innerHeight,l=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.remove("pre"),l.unobserve(e.target))})},{rootMargin:"0px 0px -8% 0px"});e.querySelectorAll("[data-r], .imprime").forEach(function(e){e.getBoundingClientRect().top>c&&(e.classList.add("pre"),l.observe(e))}),e.querySelectorAll(".sec, .hero").forEach(function(e){var t=0;e.querySelectorAll("[data-r]").forEach(function(e){e.style.getPropertyValue("--d")||e.style.setProperty("--d",Math.min(70*t,280)+"ms"),t++})})}var u=t("gl-cifra");if(u&&i&&!o){var d=+u.getAttribute("data-fin"),f=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.disconnect();var t=performance.now();!function e(r){var n=Math.max(0,Math.min(1,(r-t)/1500)),a=1-Math.pow(1-n,4);u.textContent="+"+Math.round(d*a),n<1&&requestAnimationFrame(e)}(t)}},{threshold:.6});u.getBoundingClientRect().top>window.innerHeight&&(u.textContent="+0",f.observe(u))}var v=t("gl-primer");if(v&&i){var g=new IntersectionObserver(function(e){e[0].isIntersecting&&(g.disconnect(),setTimeout(function(){v.classList.add("verde")},o?0:700))},{threshold:.8});g.observe(v)}e.querySelectorAll(".reproductor").forEach(function(t){var r=t.querySelector("video");t.querySelector(".play").addEventListener("click",function(){e.querySelectorAll(".reproductor video").forEach(function(e){e===r||e.paused||e.pause()}),t.classList.add("sonando"),r.controls=!0;var n=r.play();n&&n.catch&&n.catch(function(){})}),r.addEventListener("ended",function(){t.classList.remove("sonando"),r.controls=!1})});var m=e.querySelector(".hero"),h=t("gl-hsems");h&&!o&&[1,2,3].forEach(function(e,t){setTimeout(function(){h.setAttribute("data-paso",e)},1500+1100*t)});var p=t("gl-bump"),y=t("gl-cuenta");if(p&&y){var b=function(){y.classList.toggle("sin",!p.checked),t("gl-cuenta-tot").textContent=p.checked?"US$15":"US$10"};p.addEventListener("change",b),b()}var S=.2188,w=1.0305164319,x=.4718309859,q=2.5,A=S+w+x,M=t("gl-precio");if(M){var E=t("gl-rango");E.querySelector(".pista");E.style.setProperty("--corte",J(A).toFixed(4)),E.querySelector(".pista i").style.transform="scaleX("+J(A).toFixed(4)+")",t("gl-marca-min").style.left=100*J(1.8)+"%";var C=function(e){return e/q*100+"%"};t("gl-bc-ins").style.width=C(S),t("gl-bc-fij").style.width=C(w),t("gl-bc-fij").style.transform="translateX("+S/w*100+"%)",t("gl-bc-gas").style.width=C(x),t("gl-bc-gas").style.transform="translateX(264.7804975158585%)",t("gl-bc-gan").style.left=C(A),t("gl-bc-gan").style.width=C(q-A),t("gl-bc-per").style.width=C(A);var L=t("gl-sem"),I=t("gl-t-tot"),k=t("gl-msg"),F=t("gl-timbre"),O=t("gl-precio-num"),U=.75,j=0,X="r",$=function(e,t){e.querySelector("use").setAttribute("href",t)},P=function(r,n){var a,i,s,c=r-A,l=S/r;c<0?(a="r",i="Pierde plata",s="Este tinto pierde US$"+G(c)+" por cada uno que vendes: sube el precio o revisa la receta."):l<=.3?(a="v",i="Sano",s="Sano: los insumos son el "+Math.round(100*l)+" % del precio y te deja US$"+G(c)+" por taza. Verde no es rico: es que dejaste de perder."):l<=.35?(a="a",i="Cuidado",s="Cuidado: los insumos son el "+Math.round(100*l)+" % del precio."):(a="r",i="Revisar",s="Revisar: los insumos son el "+Math.round(100*l)+" % del precio."),L.className="sem "+a,L.querySelector("span").textContent=i,$(L.querySelector("svg"),"v"===a?"#gl-check":"a"===a?"#gl-alerta":"#gl-x"),function(e,t){if(cancelAnimationFrame(j),o)return O.textContent=G(t),void(U=t);var r=performance.now();!function n(a){var o=Math.max(0,Math.min(1,(a-r)/220)),i=1-Math.pow(1-o,3);U=e+(t-e)*i,O.textContent=G(U),o<1&&(j=requestAnimationFrame(n))}(r)}(U,r),t("gl-t-precio").textContent="US$"+G(r),I.className="tot "+(c<0?"r":"v"),t("gl-t-tot-l").textContent=c<0?"Pierdes por taza":"Te deja por taza",t("gl-t-tot-v").textContent=(c<0?"−":"+")+"US$"+G(c),k.className="sim-msg "+("v"===a?"v":"r"),t("gl-msg-t").textContent=s,$(k.querySelector("svg"),"v"===a?"#gl-check":"#gl-x");var u=c<0?"r":"v";if(u!==X){if(o||(I.classList.remove("reimprime"),I.offsetWidth,I.classList.add("reimprime")),"v"===u&&n&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}X=u}F.classList.toggle("ver","v"===u),E.querySelector(".pista b").style.transform="scaleX("+(1-J(r)).toFixed(4)+")",t("gl-bc-precio").style.transform="translateX("+C(r)+")",t("gl-bc-gan").style.transform="scaleX("+(c>0?c/(q-A):0).toFixed(4)+")",t("gl-bc-per").style.transform="scaleX("+(c<0?-c/A:0).toFixed(4)+")",M.setAttribute("aria-valuetext","US$"+G(r)+", "+i.toLowerCase()),e.querySelectorAll(".atajos button").forEach(function(e){e.setAttribute("aria-pressed",Math.abs(+e.getAttribute("data-p")-r)<.001?"true":"false")})},R=!1;if(M.addEventListener("input",function(){R=!0,P(+M.value,!0)}),e.querySelectorAll(".atajos button").forEach(function(e){e.addEventListener("click",function(){R=!0,M.value=e.getAttribute("data-p"),P(+M.value,!0)})}),P(+M.value,!1),i&&!o){var B=new IntersectionObserver(function(e){e[0].isIntersecting&&(B.disconnect(),setTimeout(function(){if(!R){var e=performance.now(),t=-1;!function r(n){if(!R){var a=Math.max(0,Math.min(1,(n-e)/1700)),o=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2,i=Math.round(20*(.75+1.05*o))/20;i!==t&&(M.value=i,P(i,!1),t=i),a<1&&requestAnimationFrame(r)}}(performance.now())}},800))},{threshold:.5});B.observe(M)}}var H=t("gl-flota");if(H&&m&&i){var T=!1,z=[],N=function(){var e=T&&0===z.length;H.classList.toggle("ver",e),H.querySelector("a").tabIndex=e?0:-1};new IntersectionObserver(function(e){T=!e[0].isIntersecting,N()}).observe(m);var V=new IntersectionObserver(function(e){e.forEach(function(e){var t=z.indexOf(e.target);e.isIntersecting&&t<0&&z.push(e.target),!e.isIntersecting&&t>=0&&z.splice(t,1)}),N()},{threshold:.15});e.querySelectorAll(".precio .comprar, #gl-cierre, .pie").forEach(function(e){V.observe(e)})}}function G(e){return(Math.round(100*Math.abs(e))/100).toFixed(2).replace(".",",")}function J(e){return(e-.5)/2}}();</script>
 </div>
