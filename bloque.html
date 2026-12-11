@@ -1,0 +1,1175 @@
+<div id="gl-venta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+/* =====================================================================
+   GastroLatam · Página de ventas v3 · sistema «La comanda»
+   Todo prefijado con #gl-venta para no chocar con los estilos de Hotmart.
+   Firma de movimiento: «la comanda se imprime» (hero, demo y precio).
+   ===================================================================== */
+#gl-venta {
+  --noche:#0B1533; --noche2:#111c40; --noche3:#1a2752; --noche4:#24335f;
+  --ambar:#E8A94F; --ambar-h:#f2bd6c; --ambar-tx:#94600f;
+  --hueso:#F3EFE8; --papel:#FAF7F2; --blanco:#fff;
+  --tinta:#141b33; --gris:#535c77; --claro:#c9d2ec; --claro2:#9fb0d8;
+  --verde:#1f6a3f; --rojo:#ad321d; --verde-cl:#62d394; --rojo-cl:#ff8d76;
+  --sans:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;
+  --mono:'Geist Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  --t-display:clamp(46px, 8.4vw, 116px); --t-h2:clamp(32px, 5.2vw, 70px); --t-h3:clamp(21px, 1.9vw, 26px);
+  --t-lead:clamp(18px, 1.55vw, 21px); --t-body:17px; --t-small:14px;
+  --pad:20px; --sec:88px; --r:22px;
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position:relative; background:var(--papel); color:var(--tinta); font-family:var(--sans); font-size:var(--t-body); line-height:1.55;
+  -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+  /* ancho completo aunque Hotmart meta el bloque en una columna con padding */
+  width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:0;
+}
+#gl-venta .gl-in { overflow-x:hidden; overflow-x:clip }
+#gl-venta *, #gl-venta *::before, #gl-venta *::after { box-sizing:border-box; margin:0; padding:0 }
+#gl-venta img, #gl-venta video { display:block; max-width:100%; height:auto }
+#gl-venta a { color:inherit; text-underline-offset:3px }
+#gl-venta b, #gl-venta strong { font-weight:600 }
+#gl-venta em { font-style:normal }
+#gl-venta ul, #gl-venta ol { list-style:none }
+#gl-venta button { font:inherit; color:inherit; background:none; border:0; cursor:pointer }
+#gl-venta :focus-visible { outline:3px solid var(--ambar); outline-offset:3px; border-radius:8px }
+#gl-venta ::selection { background:var(--ambar); color:var(--noche) }
+#gl-venta input { accent-color:var(--ambar); caret-color:var(--ambar) }
+#gl-venta .ico { width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
+#gl-venta .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* ---------- campos de color y ritmo ---------- */
+#gl-venta .sec { padding:var(--sec) var(--pad) }
+#gl-venta .col { max-width:1200px; margin:0 auto }
+#gl-venta .noche { background:var(--grano), var(--noche); color:var(--claro) }
+#gl-venta .noche2 { background:var(--grano), var(--noche2); color:var(--claro) }
+#gl-venta .hueso { background:var(--hueso) }
+#gl-venta h1, #gl-venta h2, #gl-venta h3 { font-family:var(--sans); font-weight:800; color:var(--noche); text-wrap:balance }
+#gl-venta .noche h1, #gl-venta .noche h2, #gl-venta .noche h3, #gl-venta .noche2 h2, #gl-venta .noche2 h3 { color:#fff }
+#gl-venta h2 { font-size:var(--t-h2); line-height:1; letter-spacing:-.04em; margin-bottom:22px }
+#gl-venta h3 { font-size:var(--t-h3); line-height:1.15; letter-spacing:-.02em }
+#gl-venta p { text-wrap:pretty }
+#gl-venta .lead { font-size:var(--t-lead); line-height:1.5; color:var(--gris); max-width:60ch }
+#gl-venta .noche .lead, #gl-venta .noche2 .lead { color:var(--claro) }
+#gl-venta .nota { font-size:var(--t-small); line-height:1.5; color:var(--gris) }
+#gl-venta .noche .nota, #gl-venta .noche2 .nota { color:var(--claro2) }
+#gl-venta .cab { margin-bottom:44px }
+
+/* ---------- botón de compra: píldora plana (todos usan LINK_PAGO) ---------- */
+#gl-venta .cta { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:60px; padding:0 30px; border-radius:999px; background:var(--ambar); color:var(--noche); text-decoration:none; font-weight:800; font-size:19px; letter-spacing:-.01em; line-height:1.1; text-align:center; transition:background-color .2s ease, transform .16s var(--ease-out) }
+#gl-venta .cta .ico { width:20px; height:20px; transition:transform .25s var(--ease-out) }
+#gl-venta .cta:active { transform:scale(.97) }
+@media (hover:hover) and (pointer:fine) {
+  #gl-venta .cta:hover { background:var(--ambar-h) }
+  #gl-venta .cta:hover .ico { transform:translateX(4px) }
+}
+#gl-venta .compra { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px }
+#gl-venta .compra .precio-l { font-size:15px; line-height:1.4; color:var(--claro) }
+#gl-venta .compra .precio-l b { display:block; color:#fff; font-size:22px; font-weight:800; letter-spacing:-.02em }
+@media (max-width:699px) { #gl-venta .hero .compra .precio-l { display:flex; align-items:baseline; gap:8px } #gl-venta .hero .compra .precio-l b { display:inline } }
+#gl-venta .claro .compra .precio-l { color:var(--gris) }
+#gl-venta .claro .compra .precio-l b { color:var(--noche) }
+#gl-venta .wa { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 20px; border-radius:999px; background:rgba(232,169,79,.14); color:var(--ambar); text-decoration:none; font-weight:700; font-size:16px; transition:background-color .2s ease, transform .16s var(--ease-out) }
+#gl-venta .wa .ico { width:20px; height:20px; fill:currentColor; stroke:none }
+#gl-venta .wa:active { transform:scale(.97) }
+#gl-venta .claro .wa { background:var(--noche); color:#fff }
+@media (hover:hover) and (pointer:fine) {
+  #gl-venta .wa:hover { background:rgba(232,169,79,.26) }
+  #gl-venta .claro .wa:hover { background:var(--noche3) }
+}
+
+/* semáforo fuera del ticket: ícono SVG + palabra */
+#gl-venta .sem { display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; font-weight:700; font-size:15px; line-height:1.2; white-space:nowrap }
+#gl-venta .sem .ico { width:15px; height:15px; stroke-width:3 }
+#gl-venta .sem.v { background:#d9efe1; color:var(--verde) }
+#gl-venta .sem.a { background:#f9e9c8; color:#7a4f0c }
+#gl-venta .sem.r { background:#f7dcd5; color:var(--rojo) }
+
+/* ---------- «La comanda»: papel térmico con borde troquelado ---------- */
+#gl-venta .ticket { position:relative; background:#fff; color:var(--tinta); font-family:var(--mono); font-size:14px; line-height:1.5; padding:24px 20px 22px; filter:drop-shadow(0 18px 28px rgba(5,10,30,.28));
+  -webkit-mask:radial-gradient(circle 5px at 50% 0,#0000 98%,#000) 50% 0/14px 51% repeat-x, radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) 50% 100%/14px 51% repeat-x;
+  mask:radial-gradient(circle 5px at 50% 0,#0000 98%,#000) 50% 0/14px 51% repeat-x, radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) 50% 100%/14px 51% repeat-x }
+#gl-venta .ticket-sombra { filter:drop-shadow(0 22px 30px rgba(5,10,30,.30)) }
+#gl-venta .ticket-sombra .ticket { filter:none }
+#gl-venta .ticket .tt { text-align:center; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#5c6480; padding-bottom:12px; margin-bottom:10px; background:linear-gradient(90deg,#c9cbd3 50%,transparent 0) bottom/8px 1px repeat-x }
+#gl-venta .ticket .l { display:flex; align-items:baseline; gap:8px; margin:7px 0 }
+#gl-venta .ticket .l span:first-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0 }
+#gl-venta .ticket .l i { flex:1; min-width:12px; height:1px; background:radial-gradient(circle,#b0b5c2 1px,transparent 1.2px) 0 0/5px 1px repeat-x; transform:translateY(-4px) }
+#gl-venta .ticket .l span:last-child { white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums }
+#gl-venta .ticket .sep { height:1px; margin:14px 0; background:linear-gradient(90deg,#c9cbd3 50%,transparent 0) 0 0/8px 1px repeat-x }
+#gl-venta .ticket .tot { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:500 }
+#gl-venta .ticket .tot span:last-child { font-family:var(--sans); font-weight:800; font-size:30px; letter-spacing:-.03em; color:var(--ambar-tx); white-space:nowrap }
+#gl-venta .ticket .tot.r span:last-child { color:var(--rojo) }
+#gl-venta .ticket .tot.v span:last-child { color:var(--verde) }
+#gl-venta .ticket .pie-t { font-family:var(--sans); font-size:13.5px; color:#5c6480; text-align:center; margin-top:14px; line-height:1.45 }
+#gl-venta .ticket .ok { color:var(--verde); font-weight:500; display:inline-flex }
+#gl-venta .ticket .ok .ico { width:16px; height:16px; stroke-width:3 }
+
+/* ---------- firma: la comanda se imprime (avance por pasos, como una impresora térmica) ---------- */
+#gl-venta .js .imprime.pre { clip-path:inset(0 0 100% 0); transform:translateY(-10px) }
+#gl-venta .js .imprime { transition:clip-path 1.1s steps(16, end), transform .9s var(--ease-out) }
+
+/* ---------- entradas escalonadas: solo lo que nace bajo el borde de la pantalla ---------- */
+#gl-venta .js [data-r].pre { opacity:0; transform:translateY(24px) }
+#gl-venta .js [data-r] { transition:opacity .52s var(--ease-out), transform .52s var(--ease-out); transition-delay:var(--d,0ms) }
+
+/* =============================== 1 · HERO =============================== */
+#gl-venta .hero { position:relative; isolation:isolate; overflow:hidden; color:var(--claro); padding:0 }
+#gl-venta .hero-foto { position:absolute; left:0; top:0; width:100%; z-index:-1 }
+#gl-venta .hero-foto img { width:100% }
+#gl-venta .hero-foto::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,21,51,.6) 0, rgba(11,21,51,0) 16%, rgba(11,21,51,0) 46%, rgba(11,21,51,.8) 76%, var(--noche) 98%) }
+#gl-venta .hero-in { max-width:1200px; margin:0 auto; padding:18px var(--pad) 56px; position:relative }
+#gl-venta .barra-top { display:flex; justify-content:space-between; align-items:center; min-height:56px }
+#gl-venta .marca { font-weight:800; font-size:20px; letter-spacing:-.02em; color:#fff; line-height:1 }
+#gl-venta .marca span { color:var(--ambar) }
+#gl-venta .sello { display:flex; align-items:center; gap:10px; color:#fff; font-size:13.5px; line-height:1.25; text-align:left }
+#gl-venta .sello b { font-weight:800; font-size:24px; color:var(--ambar); letter-spacing:-.03em }
+/* vidrio (regla de marca para texto sobre foto): velo noche .30 + desenfoque 38 px */
+#gl-venta .vidrio { position:relative; margin-top:36vw; border-radius:26px; background:rgba(11,21,51,.30); -webkit-backdrop-filter:blur(38px) saturate(1.15); backdrop-filter:blur(38px) saturate(1.15); padding:26px 20px 24px; box-shadow:inset 0 0 0 1px rgba(170,185,230,.28) }
+#gl-venta .hero h1 { color:#fff; font-size:var(--t-display); line-height:.94; letter-spacing:-.045em; margin-bottom:18px }
+#gl-venta .hero h1 em { color:var(--ambar) }
+#gl-venta .hero .sub { font-size:17.5px; line-height:1.5; color:#dde4f5; margin-bottom:24px; max-width:34ch }
+#gl-venta .hero .sub b { color:#fff }
+#gl-venta .hero .cta { width:100% }
+#gl-venta .hero .confianza { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; font-size:14px; color:var(--claro) }
+#gl-venta .hero .confianza span { display:inline-flex; align-items:center; gap:7px }
+#gl-venta .hero .confianza .ico { color:var(--ambar); width:16px; height:16px; stroke-width:3 }
+#gl-venta .hero-ticket { display:none }
+
+/* =============================== 2 · VIDEO =============================== */
+#gl-venta .cine { padding-top:12px }
+#gl-venta .cine-cab { max-width:640px; margin-bottom:28px }
+#gl-venta .reproductor { position:relative; overflow:hidden; background:#060b1f; isolation:isolate }
+#gl-venta .reproductor video { width:100%; height:100%; object-fit:cover }
+#gl-venta .play { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:18px; color:#fff; background:rgba(6,11,31,.18); transition:opacity .3s var(--ease-out), background-color .3s ease }
+#gl-venta .play .boton { width:88px; height:88px; border-radius:50%; background:var(--ambar); color:var(--noche); display:flex; align-items:center; justify-content:center; transition:transform .25s var(--ease-out) }
+#gl-venta .play .boton svg { width:34px; height:34px; margin-left:5px; fill:currentColor; stroke:none }
+#gl-venta .play .lbl { font-weight:700; font-size:15px; padding:7px 14px; border-radius:999px; background:rgba(6,11,31,.72) }
+#gl-venta .play:active .boton { transform:scale(.95) }
+@media (hover:hover) and (pointer:fine) {
+  #gl-venta .play:hover { background:rgba(6,11,31,.04) }
+  #gl-venta .play:hover .boton { transform:scale(1.06) }
+}
+#gl-venta .reproductor.sonando .play { opacity:0; pointer-events:none }
+#gl-venta .cine-h { border-radius:var(--r); aspect-ratio:16/9; box-shadow:0 40px 90px rgba(0,0,0,.45) }
+#gl-venta .cine-v { display:block; width:min(300px, 76vw); margin:0 auto 34px; aspect-ratio:9/16; border-radius:34px; box-shadow:0 0 0 10px #05091a, 0 30px 70px rgba(0,0,0,.5) }
+#gl-venta .cine-h-lbl { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 12px; color:#fff; font-weight:700 }
+#gl-venta .cine-h-lbl span { color:var(--claro2); font-weight:500; font-size:var(--t-small) }
+#gl-venta .cine-pie { margin-top:16px }
+
+/* =============================== 3 · DOLORES =============================== */
+#gl-venta .dolores { display:grid; gap:40px }
+#gl-venta .dolores-foto { position:relative; border-radius:var(--r); overflow:hidden }
+#gl-venta .dolores-foto img { width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 40% }
+#gl-venta .dolores-foto figcaption { position:absolute; left:14px; right:14px; bottom:14px; padding:12px 14px; border-radius:14px; background:rgba(11,21,51,.55); -webkit-backdrop-filter:blur(38px); backdrop-filter:blur(38px); color:#fff; font-size:15px; line-height:1.4; font-weight:600 }
+#gl-venta .dolor { padding:26px 0 }
+#gl-venta .dolor q { display:block; quotes:"«" "»"; font-weight:800; font-size:clamp(24px, 2.6vw, 34px); line-height:1.1; letter-spacing:-.03em; color:var(--noche); margin-bottom:12px; text-wrap:balance }
+#gl-venta .dolor p { display:flex; gap:12px; font-size:17px; line-height:1.5; color:var(--gris); max-width:56ch }
+#gl-venta .dolor p .ico { margin-top:4px; color:var(--ambar-tx); width:18px; height:18px }
+#gl-venta .merma { display:grid; gap:30px; align-items:center; margin-top:56px; padding:32px 22px; border-radius:28px; background:var(--grano), var(--noche); color:var(--claro) }
+#gl-venta .merma h3 { color:#fff; font-size:clamp(28px, 3.4vw, 44px); line-height:1.02; letter-spacing:-.035em; margin-bottom:14px }
+#gl-venta .merma p { font-size:17px; max-width:52ch }
+#gl-venta .merma .ticket-sombra { width:100%; max-width:420px; justify-self:center; transform:rotate(-1.5deg) }
+
+/* =============================== 4 · DEMO DEL TINTO =============================== */
+#gl-venta .demo-grid { display:grid; gap:44px }
+#gl-venta .demo-grid > *, #gl-venta .dos > *, #gl-venta .precio-grid > *, #gl-venta .historia-grid > * { min-width:0 }
+#gl-venta .sim { background:var(--noche3); border-radius:28px; padding:22px 18px 24px }
+#gl-venta .sim-cab { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px }
+#gl-venta .sim-cab .t { font-size:15px; color:var(--claro); font-weight:600 }
+#gl-venta .sim .sem { transition:background-color .3s ease, color .3s ease }
+#gl-venta .sim-precio { display:flex; align-items:flex-start; gap:6px; font-weight:800; font-size:clamp(64px, 17vw, 96px); letter-spacing:-.05em; line-height:.95; color:#fff; margin:8px 0 10px }
+#gl-venta .sim-precio small { font-size:clamp(22px, .36em, 36px); letter-spacing:-.01em; color:var(--claro2); margin-top:.28em }
+#gl-venta .sim label { display:block; font-size:15px; color:var(--claro); margin-bottom:4px }
+#gl-venta .rango { position:relative; padding:10px 0 34px }
+#gl-venta .rango input { -webkit-appearance:none; appearance:none; display:block; width:100%; height:48px; background:transparent; cursor:grab; position:relative; z-index:2; touch-action:pan-y }
+#gl-venta .rango input:active { cursor:grabbing }
+#gl-venta .rango input::-webkit-slider-runnable-track { height:12px; background:transparent }
+#gl-venta .rango input::-moz-range-track { height:12px; background:transparent }
+#gl-venta .rango input::-webkit-slider-thumb { -webkit-appearance:none; width:36px; height:36px; margin-top:-12px; border-radius:50%; background:#fff; border:5px solid var(--ambar); box-shadow:0 6px 16px rgba(0,0,0,.4); transition:transform .16s var(--ease-out) }
+#gl-venta .rango input::-moz-range-thumb { width:28px; height:28px; border-radius:50%; background:#fff; border:5px solid var(--ambar); box-shadow:0 6px 16px rgba(0,0,0,.4) }
+#gl-venta .rango input:active::-webkit-slider-thumb { transform:scale(1.12) }
+#gl-venta .pista { position:absolute; left:18px; right:18px; top:28px; height:12px; border-radius:999px; overflow:hidden; background:#3a8f61 }
+#gl-venta .pista i { position:absolute; inset:0; background:#d8553f; transform-origin:left; transform:scaleX(var(--corte,.6)) }
+#gl-venta .pista b { position:absolute; inset:0; background:rgba(11,21,51,.55); transform-origin:right; transform:scaleX(var(--resto,.9)); transition:transform .12s linear }
+#gl-venta .marcas { position:absolute; left:18px; right:18px; top:58px; height:24px; font-size:13px; color:var(--claro2); font-variant-numeric:tabular-nums }
+#gl-venta .marcas span { position:absolute; top:0; transform:translateX(-50%); white-space:nowrap }
+#gl-venta .marcas .min { color:var(--ambar); font-weight:700 }
+#gl-venta .marcas .min::before { content:""; position:absolute; left:50%; top:-20px; width:2px; height:16px; background:var(--ambar) }
+#gl-venta .atajos { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 18px }
+#gl-venta .atajos button { min-height:46px; padding:0 16px; border-radius:999px; background:rgba(255,255,255,.07); color:#eef2fb; font-size:15px; font-weight:600; transition:background-color .2s ease, transform .16s var(--ease-out) }
+#gl-venta .atajos button:active { transform:scale(.97) }
+#gl-venta .atajos button[aria-pressed="true"] { background:rgba(232,169,79,.2); color:#fff; box-shadow:inset 0 0 0 1.5px var(--ambar) }
+@media (hover:hover) and (pointer:fine) { #gl-venta .atajos button:hover { background:rgba(255,255,255,.13) } }
+/* barra del costo apilada: se mueve con transform, no con width */
+#gl-venta .barra-costo { position:relative; height:36px; border-radius:10px; background:rgba(255,255,255,.06); overflow:hidden; margin-bottom:10px }
+#gl-venta .barra-costo div { position:absolute; top:0; bottom:0; left:0 }
+#gl-venta .bc-ins { background:#e8a94f }
+#gl-venta .bc-fij { background:#7d90cb }
+#gl-venta .bc-gas { background:#aebbe2 }
+#gl-venta .bc-gan { background:var(--verde-cl); transform-origin:left; transition:transform .22s var(--ease-out) }
+#gl-venta .bc-per { background:rgba(255,141,118,.78); transform-origin:right; transition:transform .22s var(--ease-out) }
+#gl-venta .bc-precio { width:100%; transition:transform .22s var(--ease-out) }
+#gl-venta .bc-precio::before { content:""; position:absolute; left:-1.5px; top:0; bottom:0; width:3px; background:#fff; box-shadow:0 0 0 2px var(--noche3) }
+#gl-venta .leyenda { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; color:var(--claro); margin-bottom:20px }
+#gl-venta .leyenda i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px; vertical-align:-1px }
+#gl-venta .sim .ticket { font-size:14px }
+#gl-venta .sim .tot { position:relative }
+#gl-venta .sim .tot.reimprime { animation:gl-reimprime .32s steps(6, end) }
+@keyframes gl-reimprime { from { clip-path:inset(0 0 100% 0) } to { clip-path:inset(0 0 0 0) } }
+/* sello de goma «SANO» */
+#gl-venta .timbre { position:absolute; right:14px; top:10px; padding:6px 12px 5px; border:3px double var(--verde); border-radius:8px; color:var(--verde); font-family:var(--sans); font-weight:800; font-size:22px; letter-spacing:.06em; transform:rotate(-12deg) scale(1.25); opacity:0; transition:opacity .16s ease, transform .16s ease; pointer-events:none; background:rgba(255,255,255,.6) }
+#gl-venta .timbre.ver { opacity:.92; transform:rotate(-12deg) scale(1); transition:opacity .3s var(--ease-out), transform .3s var(--ease-out) }
+#gl-venta .sim-msg { margin-top:18px; padding:15px 16px; border-radius:16px; font-size:16.5px; line-height:1.45; font-weight:600; display:flex; gap:10px; transition:background-color .3s ease, color .3s ease }
+#gl-venta .sim-msg .ico { width:20px; height:20px; margin-top:2px; stroke-width:2.8 }
+#gl-venta .sim-msg.r { background:rgba(255,141,118,.14); color:#ffd7cd }
+#gl-venta .sim-msg.v { background:rgba(98,211,148,.14); color:#cdf3dc }
+#gl-venta .sim .nota { margin-top:14px }
+#gl-venta .reglas { display:grid; gap:18px; margin:0 0 30px }
+#gl-venta .reglas li { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; align-items:start }
+#gl-venta .reglas .sem { grid-row:span 2 }
+#gl-venta .reglas b { color:#fff; font-size:17px }
+#gl-venta .reglas li > span:not(.sem) { grid-column:2; font-size:15.5px; color:var(--claro); line-height:1.45 }
+#gl-venta .ventana { border-radius:14px; overflow:hidden; background:#fff }
+#gl-venta .ventana .bv { display:flex; align-items:center; gap:7px; height:32px; padding:0 14px; background:#e7e9ef; color:#4a5370; font-size:13px; white-space:nowrap; overflow:hidden }
+#gl-venta .ventana .bv i { width:10px; height:10px; border-radius:50%; background:#c6cad6; flex:none }
+#gl-venta .ventana .bv span { margin-left:6px; overflow:hidden; text-overflow:ellipsis }
+#gl-venta .ventana img { width:100% }
+#gl-venta figure figcaption { font-size:var(--t-small); line-height:1.5; margin-top:12px; color:var(--claro2) }
+#gl-venta .claro figure figcaption { color:var(--gris) }
+#gl-venta .claro .pieza figure figcaption { color:var(--claro2) }
+#gl-venta .demo-cta { margin-top:56px; display:flex; justify-content:center }
+
+/* =============================== 5 · LO QUE RECIBES =============================== */
+#gl-venta .pieza { display:grid; gap:34px; padding:30px 22px; border-radius:30px; background:var(--grano), var(--noche); color:var(--claro) }
+#gl-venta .pieza h3 { color:#fff; font-size:clamp(28px, 3.2vw, 42px); line-height:1.02; letter-spacing:-.035em; margin-bottom:12px }
+#gl-venta .pieza > div > p { font-size:17px; max-width:50ch }
+#gl-venta .funciones { display:grid; gap:12px; margin:22px 0 24px }
+#gl-venta .funciones li { display:flex; gap:12px; font-size:16.5px; line-height:1.45 }
+#gl-venta .funciones .ico { color:var(--ambar); width:20px; height:20px; margin-top:2px; stroke-width:3 }
+#gl-venta .funciones b { color:#fff }
+#gl-venta .monedas { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px }
+#gl-venta .monedas span { font-family:var(--mono); font-size:14px; padding:4px 10px; border-radius:8px; background:rgba(232,169,79,.16); color:var(--ambar) }
+#gl-venta .dispositivos { display:flex; flex-wrap:wrap; gap:8px }
+#gl-venta .dispositivos span { display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:0 14px; border-radius:999px; background:rgba(255,255,255,.07); font-size:15px; color:#eef2fb }
+#gl-venta .dispositivos .ico { color:var(--ambar); width:18px; height:18px }
+#gl-venta .dos { display:grid; gap:18px; margin-top:18px }
+#gl-venta .bloque { padding:30px 22px; border-radius:30px; background:var(--papel) }
+#gl-venta .bloque h3 { font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; letter-spacing:-.03em; margin-bottom:10px }
+#gl-venta .bloque > p { color:var(--gris); max-width:52ch }
+#gl-venta .modulos { margin-top:22px; display:grid; gap:4px; counter-reset:m }
+#gl-venta .modulos li { display:grid; grid-template-columns:52px 1fr; gap:2px 12px; padding:12px 0 }
+#gl-venta .modulos .m { grid-row:span 2; font-weight:800; font-size:26px; letter-spacing:-.03em; color:var(--ambar-tx); line-height:1 }
+#gl-venta .modulos b { font-weight:700; color:var(--noche); font-size:18px; line-height:1.25 }
+#gl-venta .modulos span { font-size:15.5px; color:var(--gris); line-height:1.4 }
+#gl-venta .mini-video { position:relative; margin:20px 0 18px; border-radius:16px; overflow:hidden; aspect-ratio:16/9; background:var(--noche) }
+#gl-venta .mini-video img { width:100%; height:100%; object-fit:cover }
+#gl-venta .mini-video .dur { position:absolute; right:12px; bottom:12px; font-family:var(--mono); font-size:13.5px; padding:3px 9px; border-radius:8px; background:rgba(11,21,51,.85); color:#fff }
+#gl-venta .capitulos { columns:1; font-size:16px; color:var(--tinta); counter-reset:c }
+#gl-venta .capitulos li { counter-increment:c; padding:5px 0 5px 34px; position:relative; break-inside:avoid; line-height:1.4 }
+#gl-venta .capitulos li::before { content:counter(c); position:absolute; left:0; top:5px; width:24px; height:24px; border-radius:50%; background:var(--hueso); color:var(--ambar-tx); font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center }
+#gl-venta .tres { display:grid; gap:30px; margin-top:18px; padding:30px 22px; border-radius:30px; background:var(--papel) }
+#gl-venta .tres h3 { font-size:21px; margin-bottom:8px }
+#gl-venta .tres p { color:var(--gris); font-size:16.5px }
+#gl-venta .preguntas-v { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px }
+#gl-venta .preguntas-v span { font-size:14px; padding:6px 11px; border-radius:999px; background:var(--hueso); color:var(--tinta) }
+#gl-venta .tres .wa { margin-top:16px }
+#gl-venta .extra { display:grid; gap:28px; margin-top:18px; padding:30px 22px; border-radius:30px; background:var(--grano), var(--noche2); color:var(--claro) }
+#gl-venta .extra h3 { color:#fff; font-size:clamp(26px, 2.8vw, 38px); line-height:1.04; letter-spacing:-.03em; margin-bottom:12px }
+#gl-venta .extra h3 span { color:var(--ambar); white-space:nowrap }
+#gl-venta .extra p { font-size:16.5px; max-width:48ch }
+#gl-venta .guias { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px }
+#gl-venta .guia img { width:100%; aspect-ratio:642/909; border-radius:12px; transition:transform .35s var(--ease-out) }
+@media (hover:hover) and (pointer:fine) { #gl-venta .guia:hover img { transform:translateY(-6px) rotate(-1.2deg) } }
+#gl-venta .guia b { display:block; color:#fff; font-weight:700; font-size:16px; line-height:1.25; margin-top:12px }
+#gl-venta .guia span { display:block; font-size:14px; line-height:1.4; color:var(--claro2); margin-top:4px }
+
+/* =============================== 6 · PARA QUIÉN =============================== */
+#gl-venta .cinta { overflow:hidden; margin:0 calc(var(--pad) * -1) 34px; padding:6px 0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent) }
+#gl-venta .cinta-in { display:flex; width:max-content; animation:gl-cinta 46s linear infinite }
+#gl-venta .cinta:hover .cinta-in { animation-play-state:paused }
+#gl-venta .cinta span { display:inline-flex; align-items:center; gap:30px; padding:0 15px; font-weight:800; font-size:clamp(26px, 3.4vw, 46px); letter-spacing:-.035em; color:#fff; white-space:nowrap }
+#gl-venta .cinta span::after { content:""; width:10px; height:10px; border-radius:50%; background:var(--ambar) }
+@keyframes gl-cinta { to { transform:translateX(-50%) } }
+#gl-venta .mosaico { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px }
+#gl-venta .negocio { position:relative; margin:0; border-radius:18px; overflow:hidden; background:var(--noche); aspect-ratio:4/5; isolation:isolate }
+#gl-venta .negocio.grande { grid-column:1 / -1; aspect-ratio:4/3 }
+#gl-venta .negocio:last-child { grid-column:1 / -1; aspect-ratio:16/9 }
+#gl-venta .negocio img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; transition:transform .8s var(--ease-out) }
+@media (hover:hover) and (pointer:fine) { #gl-venta .negocio:hover img { transform:scale(1.045) } }
+#gl-venta .negocio::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(11,21,51,0) 42%, rgba(11,21,51,.86) 82%, var(--noche) 100%) }
+#gl-venta .negocio figcaption { position:absolute; left:0; right:0; bottom:0; padding:14px; color:#fff; margin:0 }
+#gl-venta .negocio figcaption b { display:block; font-weight:800; font-size:18px; letter-spacing:-.015em; line-height:1.15 }
+#gl-venta .negocio.grande figcaption b { font-size:clamp(24px, 2.6vw, 34px) }
+#gl-venta .negocio figcaption span { display:block; font-size:14px; color:var(--claro); line-height:1.35; margin-top:4px }
+#gl-venta .paises { margin:26px 0 0; font-size:17px; color:var(--claro); max-width:62ch }
+#gl-venta .si-no { display:grid; gap:16px; margin-top:44px }
+#gl-venta .quien { border-radius:24px; padding:26px 22px 18px }
+#gl-venta .quien.si { background:rgba(98,211,148,.09) }
+#gl-venta .quien.no { background:rgba(255,255,255,.045) }
+#gl-venta .quien h3 { margin-bottom:10px }
+#gl-venta .quien li { display:flex; gap:12px; padding:8px 0; font-size:16.5px; line-height:1.45 }
+#gl-venta .quien li .ico { margin-top:3px; width:19px; height:19px; stroke-width:3 }
+#gl-venta .quien.si .ico { color:var(--verde-cl) }
+#gl-venta .quien.no .ico { color:var(--rojo-cl) }
+
+/* =============================== 7 · CÓMO FUNCIONA =============================== */
+#gl-venta .pasos { position:relative; display:grid; gap:30px; counter-reset:p }
+#gl-venta .paso { position:relative; counter-increment:p; padding-left:74px }
+#gl-venta .paso::before { content:counter(p); position:absolute; left:0; top:-4px; width:54px; height:54px; border-radius:50%; background:var(--ambar); color:var(--noche); font-weight:800; font-size:25px; display:flex; align-items:center; justify-content:center }
+#gl-venta .paso h3 { margin-bottom:8px }
+#gl-venta .paso p { color:var(--gris); max-width:40ch }
+#gl-venta .primer { display:flex; flex-wrap:wrap; gap:16px 22px; align-items:center; margin-top:44px; padding:24px 22px; border-radius:24px; background:var(--grano), var(--noche); color:var(--claro); font-size:17px; line-height:1.5 }
+#gl-venta .primer b { color:#fff }
+#gl-venta .primer .flip { position:relative; flex:none; width:178px; height:38px }
+#gl-venta .primer .flip .sem { position:absolute; left:0; top:0; transition:opacity .4s var(--ease-out), transform .4s var(--ease-out) }
+#gl-venta .primer .flip .sem.v { opacity:0; transform:translateY(10px) }
+#gl-venta .primer.verde .flip .sem.r { opacity:0; transform:translateY(-10px) }
+#gl-venta .primer.verde .flip .sem.v { opacity:1; transform:none }
+#gl-venta .primer p { flex:1 1 260px }
+
+/* =============================== 8 · HISTORIA =============================== */
+#gl-venta .historia-grid { display:grid; gap:34px; align-items:center }
+#gl-venta .historia-foto { border-radius:var(--r); overflow:hidden }
+#gl-venta .historia-foto img { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:50% 88% }
+#gl-venta .historia p { font-size:18px; margin-bottom:14px; max-width:52ch }
+#gl-venta .historia p b { color:#fff }
+#gl-venta .cifra { display:flex; align-items:flex-end; gap:16px; margin-top:28px }
+#gl-venta .cifra b { font-weight:800; font-size:clamp(84px, 13vw, 150px); letter-spacing:-.06em; color:var(--ambar); line-height:.8; font-variant-numeric:tabular-nums }
+#gl-venta .cifra span { font-size:18px; color:#fff; line-height:1.25; font-weight:600; padding-bottom:6px }
+#gl-venta .firma { margin-top:18px; font-size:15px; color:var(--claro2) }
+#gl-venta .voces { display:grid; gap:34px; margin-top:64px }
+#gl-venta .voz { margin:0 }
+#gl-venta .voz blockquote { font-weight:700; font-size:clamp(24px, 2.6vw, 32px); line-height:1.18; letter-spacing:-.02em; color:#fff; margin:0 0 12px; max-width:22ch }
+#gl-venta .voz figcaption { font-size:var(--t-small); color:var(--claro2); margin:0 }
+
+/* =============================== 9 · PRECIO =============================== */
+#gl-venta .precio-grid { display:grid; gap:40px; align-items:start }
+#gl-venta .precio .ticket-sombra { width:100%; max-width:470px; margin:0 auto }
+#gl-venta .precio .ticket { font-size:14.5px; padding:28px 22px 24px }
+#gl-venta .precio .ticket .tot span:last-child { font-size:54px; color:var(--noche) }
+#gl-venta .precio .ticket .tot small { display:block; font-size:13px; color:#5c6480; font-weight:400 }
+#gl-venta .comprar { width:100% }
+#gl-venta .comprar .cta { width:100% }
+#gl-venta .seguro { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:14.5px; color:var(--gris) }
+#gl-venta .seguro span { display:inline-flex; align-items:center; gap:7px }
+#gl-venta .seguro .ico { color:var(--verde); width:16px; height:16px; stroke-width:3 }
+#gl-venta .bump-nota { margin-top:22px; padding:18px 20px; border-radius:20px; background:var(--papel); font-size:16px; line-height:1.5; color:var(--gris) }
+#gl-venta .bump-nota b { color:var(--noche) }
+#gl-venta .garantia { display:flex; gap:20px; align-items:center; margin-top:14px; padding:24px 22px; border-radius:24px; background:var(--grano), var(--noche); color:var(--claro) }
+#gl-venta .gsello { flex:none; width:98px; height:98px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--ambar), inset 0 0 0 6px var(--noche), inset 0 0 0 7px rgba(232,169,79,.5); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transform:rotate(-8deg) }
+#gl-venta .gsello b { font-weight:800; font-size:42px; line-height:.9; color:var(--ambar) }
+#gl-venta .gsello span { font-size:12.5px; font-weight:700; color:#fff; line-height:1.15; margin-top:4px }
+#gl-venta .garantia h3 { color:#fff; font-size:20px; margin-bottom:6px }
+#gl-venta .garantia p { font-size:15.5px; line-height:1.5 }
+
+/* =============================== 10 · FAQ =============================== */
+#gl-venta .faq-grid { display:grid; gap:30px }
+#gl-venta .faq { display:grid; gap:8px }
+#gl-venta .faq details { border-radius:18px; background:#fff; interpolate-size:allow-keywords; transition:background-color .2s ease }
+#gl-venta .faq details[open] { background:var(--hueso) }
+#gl-venta .faq summary { list-style:none; cursor:pointer; position:relative; display:flex; align-items:center; min-height:62px; padding:16px 60px 16px 20px; font-weight:700; font-size:18px; color:var(--noche); line-height:1.3 }
+#gl-venta .faq summary::-webkit-details-marker { display:none }
+#gl-venta .faq summary .mas { position:absolute; right:16px; top:50%; width:32px; height:32px; margin-top:-16px; border-radius:50%; background:var(--hueso); color:var(--ambar-tx); display:flex; align-items:center; justify-content:center; transition:transform .3s var(--ease-out), background-color .2s ease }
+#gl-venta .faq summary .mas .ico { width:16px; height:16px; stroke-width:2.8 }
+#gl-venta .faq details[open] summary .mas { transform:rotate(45deg); background:#fff }
+#gl-venta .faq details::details-content { block-size:0; overflow:clip; transition:block-size .32s var(--ease-out), content-visibility .32s allow-discrete }
+#gl-venta .faq details[open]::details-content { block-size:auto }
+#gl-venta .faq .resp { padding:0 22px 20px; font-size:16.5px; color:var(--gris); max-width:66ch }
+#gl-venta .faq .resp p + p { margin-top:10px }
+
+/* =============================== 11 · CIERRE =============================== */
+#gl-venta .cierre { position:relative; overflow:hidden; isolation:isolate }
+#gl-venta .cierre-foto { position:absolute; right:0; top:0; width:100%; max-width:620px; z-index:-1; opacity:.6 }
+#gl-venta .cierre-foto img { width:100% }
+#gl-venta .cierre-foto::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,21,51,.15) 0, var(--noche) 92%), linear-gradient(90deg, var(--noche) 0, rgba(11,21,51,0) 45%) }
+#gl-venta .cierre .col { padding-top:34vw }
+#gl-venta .cierre h2 { font-size:clamp(44px, 7.4vw, 104px); letter-spacing:-.045em; line-height:.95 }
+#gl-venta .cierre h2 em { color:var(--ambar) }
+#gl-venta .cierre .lead { margin-bottom:30px }
+#gl-venta .pie { background:var(--grano), #070e24; color:#93a0c4; padding:56px var(--pad) 120px; font-size:var(--t-small); line-height:1.6 }
+#gl-venta .pie .col { display:grid; gap:12px }
+#gl-venta .pie .grande { font-weight:800; font-size:clamp(54px, 13vw, 190px); letter-spacing:-.06em; line-height:.85; color:#fff; margin-bottom:22px }
+#gl-venta .pie .grande span { color:var(--ambar) }
+#gl-venta .pie p { max-width:70ch }
+
+/* =============================== BOTÓN FLOTANTE =============================== */
+#gl-venta .flota { position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); z-index:9999; display:flex; align-items:center; gap:12px; padding:7px 7px 7px 20px; border-radius:999px; background:rgba(11,21,51,.9); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 18px 40px rgba(0,0,0,.38), inset 0 0 0 1px rgba(170,185,230,.22); transform:translateY(160%); transition:transform .3s var(--ease-out); pointer-events:none }
+#gl-venta .flota.ver { transform:none; pointer-events:auto }
+#gl-venta .flota .fp { flex:1; min-width:0; color:#fff; line-height:1.15 }
+#gl-venta .flota .fp b { display:block; font-weight:800; font-size:19px; letter-spacing:-.02em }
+#gl-venta .flota .fp span { font-size:13px; color:var(--claro2) }
+#gl-venta .flota .cta { min-height:50px; padding:0 20px; font-size:16px }
+
+/* =============================== TABLETA =============================== */
+@media (min-width:700px) {
+  #gl-venta { --pad:36px; --sec:120px }
+  #gl-venta .mosaico { grid-template-columns:repeat(3, minmax(0,1fr)) }
+  #gl-venta .negocio:last-child { grid-column:span 2; aspect-ratio:auto }
+  #gl-venta .si-no, #gl-venta .voces, #gl-venta .dos { grid-template-columns:1fr 1fr }
+  #gl-venta .guias { grid-template-columns:repeat(4, minmax(0,1fr)) }
+  #gl-venta .tres { grid-template-columns:repeat(3, minmax(0,1fr)); padding:36px 32px }
+  #gl-venta .pasos { grid-template-columns:repeat(3, minmax(0,1fr)) }
+  #gl-venta .paso { padding-left:0; padding-top:74px }
+  #gl-venta .paso::before { top:0 }
+  #gl-venta .capitulos { columns:2; column-gap:22px }
+  #gl-venta .hero .cta { width:auto }
+}
+
+/* =============================== ESCRITORIO =============================== */
+@media (min-width:1000px) {
+  #gl-venta { --pad:48px; --sec:150px; --t-body:18px }
+  /* hero asimétrico: foto completa a la derecha, titular grande sobre el azul */
+  #gl-venta .hero { min-height:0 }
+  #gl-venta .hero-foto { left:auto; right:0; width:auto; height:100% }
+  #gl-venta .hero-foto img { width:auto; height:100%; max-width:none }
+  #gl-venta .hero-foto::after { background:linear-gradient(90deg, var(--noche) 0, rgba(11,21,51,.55) 22%, rgba(11,21,51,0) 52%), linear-gradient(180deg, rgba(11,21,51,.45) 0, rgba(11,21,51,0) 22%, rgba(11,21,51,0) 62%, var(--noche) 100%) }
+  #gl-venta .hero-in { padding:30px var(--pad) 210px }
+  #gl-venta .vidrio { margin-top:72px; padding:0; background:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; border-radius:0; max-width:760px }
+  #gl-venta .hero .sub { font-size:21px; max-width:30ch }
+  #gl-venta .hero-ticket { display:block; position:absolute; right:calc(var(--pad) + 70px); top:92px; width:250px; perspective:900px }
+  #gl-venta .hero-ticket .inclina { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(4deg); transition:transform .5s var(--ease-out) }
+  #gl-venta .hero-ticket .ticket { font-size:13.5px }
+  #gl-venta .hero-ticket .estado { display:flex; justify-content:center; margin-top:14px }
+  #gl-venta .js .hero-ticket .ticket { animation:gl-imprime 1.2s .35s steps(16, end) both }
+  /* el video se monta sobre el borde del hero */
+  #gl-venta .cine { padding-top:0 }
+  #gl-venta .cine .col { margin-top:-160px; position:relative; z-index:3 }
+  #gl-venta .cine-v { display:none }
+  #gl-venta .cine-cab { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; max-width:none; margin-top:56px }
+  #gl-venta .cine-cab h2 { margin:0 }
+  #gl-venta .cine-cab p { max-width:44ch; margin:0 }
+  #gl-venta .cine-h-lbl { display:none }
+  #gl-venta .cine-orden { display:flex; flex-direction:column-reverse }
+  #gl-venta .cine-orden .cine-cab { margin:56px 0 0 }
+  #gl-venta .cine-h .play { flex-direction:row-reverse; align-items:flex-end; justify-content:flex-start; padding:40px }
+  #gl-venta .cine-h .play .boton { width:108px; height:108px }
+  #gl-venta .cine-h .play .lbl { margin-bottom:34px; font-size:17px; padding:9px 16px }
+  #gl-venta .cine-h .play .boton svg { width:42px; height:42px }
+  /* dolores: foto fija a la izquierda mientras corren las frases */
+  #gl-venta .dolores { grid-template-columns:5fr 7fr; gap:72px; align-items:start }
+  #gl-venta .dolores-foto { position:sticky; top:40px }
+  #gl-venta .dolores-foto img { aspect-ratio:720/926 }
+  #gl-venta .dolor { padding:30px 0 }
+  #gl-venta .merma { grid-template-columns:1.15fr 1fr; padding:64px 64px; gap:64px; margin-top:96px }
+  #gl-venta .demo-grid { grid-template-columns:7fr 5fr; gap:64px; align-items:start }
+  #gl-venta .sim { padding:32px 32px 34px; position:sticky; top:28px }
+  #gl-venta .pieza { grid-template-columns:1fr 1.2fr; gap:56px; padding:64px; align-items:center }
+  #gl-venta .bloque { padding:44px }
+  #gl-venta .tres { padding:44px; gap:48px }
+  #gl-venta .extra { grid-template-columns:1fr 1.5fr; gap:56px; padding:56px; align-items:center }
+  #gl-venta .cinta { margin:0 calc(var(--pad) * -1) 48px }
+  #gl-venta .mosaico { grid-template-columns:repeat(3, minmax(0,1fr)); grid-auto-rows:280px; gap:16px }
+  #gl-venta .negocio, #gl-venta .negocio.grande { aspect-ratio:auto }
+  #gl-venta .negocio.grande { grid-column:span 2; grid-row:span 2 }
+  #gl-venta .negocio:last-child { grid-column:auto }
+  #gl-venta .pasos::before { content:""; position:absolute; left:27px; right:33%; top:26px; height:2px; background:rgba(148,96,15,.28) }
+  #gl-venta .historia-grid { grid-template-columns:1fr 1.15fr; gap:80px }
+  #gl-venta .precio-grid { grid-template-columns:1fr 1fr; gap:72px; align-items:center }
+  #gl-venta .faq-grid { grid-template-columns:4fr 7fr; gap:72px; align-items:start }
+  #gl-venta .faq-grid .cab { position:sticky; top:40px }
+  #gl-venta .cierre .col { padding-top:40px }
+  #gl-venta .cierre-foto { max-width:600px }
+  #gl-venta .flota { left:auto; right:28px; bottom:28px }
+}
+@keyframes gl-imprime { from { clip-path:inset(0 0 100% 0); transform:translateY(-14px) } to { clip-path:inset(0 0 0 0); transform:none } }
+
+/* movimiento reducido: todo quieto y visible, solo cambios de color */
+@media (prefers-reduced-motion: reduce) {
+  #gl-venta *, #gl-venta *::before, #gl-venta *::after { animation:none !important; scroll-behavior:auto !important }
+  #gl-venta .js [data-r].pre, #gl-venta .js .imprime.pre { opacity:1; transform:none; clip-path:none }
+  #gl-venta [data-r], #gl-venta .imprime, #gl-venta .bc-gan, #gl-venta .bc-per, #gl-venta .bc-precio, #gl-venta .timbre, #gl-venta .hero-ticket .inclina, #gl-venta .flota { transition-property:opacity, background-color, color !important }
+  #gl-venta .cinta-in { flex-wrap:wrap; width:auto; justify-content:center }
+  #gl-venta .cinta-in .dup { display:none }
+}
+</style>
+
+<!-- íconos (un solo trazo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gl-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="gl-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="gl-alerta" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="gl-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="gl-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="gl-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="gl-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="gl-cel" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="gl-hoja" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h7"/></symbol>
+  <symbol id="gl-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<div class="gl-in">
+
+<!-- =============================== 1 · HERO =============================== -->
+<header class="hero noche">
+  <div class="hero-foto"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027585/hero.webp" width="896" height="1152" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="hero-in">
+    <div class="barra-top">
+      <div class="marca">Gastro<span>Latam</span></div>
+      <div class="sello"><b>+500</b><span>calculadoras<br>vendidas</span></div>
+    </div>
+    <div class="vidrio">
+      <h1>Deja de poner precios <em>a ojo.</em></h1>
+      <p class="sub">Una <b>calculadora de costos en Excel</b> para restaurantes que te dice, plato por plato, si ganas, si vas justo o si pierdes plata. Con el precio sugerido y el mínimo para no perder.</p>
+      <div class="compra">
+        <a class="cta" href="https://pay.hotmart.com/S108900889J?checkoutMode=10">Quiero mi calculadora <svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg></a>
+        <div class="precio-l"><b>US$10</b>pago único</div>
+      </div>
+      <div class="confianza">
+        <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Garantía de 7 días</span>
+        <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Acceso inmediato</span>
+        <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Funciona en el celular</span>
+      </div>
+    </div>
+    <div class="hero-ticket" aria-hidden="true">
+      <div class="inclina ticket-sombra">
+        <div class="ticket" data-ui>
+          <div class="tt">Comanda · Tinto</div>
+          <div class="l"><span>Café y azúcar</span><i></i><span>0,22</span></div>
+          <div class="l"><span>Arriendo y gastos</span><i></i><span>1,50</span></div>
+          <div class="l"><span>Precio de venta</span><i></i><span>0,75</span></div>
+          <div class="sep"></div>
+          <div class="tot r"><span>Por cada taza</span><span>−0,97</span></div>
+          <div class="estado"><span class="sem r"><svg class="ico"><use href="#gl-x"/></svg>Pierde plata</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- =============================== 2 · VIDEO DE INTRO =============================== -->
+<section class="sec noche cine" id="gl-video" aria-labelledby="gl-t-video">
+  <div class="col cine-orden">
+    <div class="cine-cab" data-r>
+      <h2 id="gl-t-video">Mírala funcionar.</h2>
+      <p class="lead">En menos de tres minutos ves cómo el tinto pasa de perder plata a verde, cómo se mide la merma del pescado y cómo se lee toda tu carta en una pantalla.</p>
+    </div>
+    <div>
+      <!-- celular: reel vertical (50 s, subtítulos grandes) -->
+      <div class="reproductor cine-v" data-r>
+        <video preload="none" playsinline poster="https://static-public.pages.hotmart.com/uploads/media/file/11027571/reel-poster.jpg" width="720" height="1280" aria-label="Demo corta de la calculadora, 50 segundos, con voz">
+          <source src="https://cdn.jsdelivr.net/gh/Lushows/gastrolatam-media@main/demo-reel.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="play"><span class="boton"><svg aria-hidden="true"><use href="#gl-play"/></svg></span><span class="lbl">Ver la demo · 50 s</span></button>
+      </div>
+      <p class="cine-h-lbl">La demo completa <span>2:51 · con voz</span></p>
+      <!-- horizontal: la demo completa aprobada (2:51) -->
+      <div class="reproductor cine-h">
+        <video preload="none" playsinline poster="https://static-public.pages.hotmart.com/uploads/media/file/11027570/intro-poster.jpg" width="1920" height="1080" aria-label="Demo completa de la Calculadora de Costos, 2 minutos 51 segundos, con voz">
+          <source src="https://cdn.jsdelivr.net/gh/Lushows/gastrolatam-media@main/demo-intro.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="play"><span class="boton"><svg aria-hidden="true"><use href="#gl-play"/></svg></span><span class="lbl">Ver la demo completa · 2:51</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 3 · DOLORES =============================== -->
+<section class="sec claro" aria-labelledby="gl-t-dolores">
+  <div class="col">
+    <div class="cab">
+      <h2 id="gl-t-dolores" data-r>¿Te suena alguna de estas?</h2>
+      <p class="lead" data-r>Los insumos suben cada mes y la carta se cambia una vez al año, si acaso. En el medio, cada plato puede estar dejándote menos de lo que crees, o costándote plata.</p>
+    </div>
+    <div class="dolores">
+      <figure class="dolores-foto" data-r>
+        <img src="https://static-public.pages.hotmart.com/uploads/media/file/11027589/dolor-mercado.webp" width="720" height="926" alt="Carnicero anotando precios en una pizarra en la plaza de mercado" loading="lazy" decoding="async">
+        <figcaption>El insumo sube cada mes. La carta, una vez al año.</figcaption>
+      </figure>
+      <div>
+        <article class="dolor" data-r><q>Subió el insumo y no sé si subir el precio.</q><p><svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg>Cambias el precio en la base de ingredientes y todos los platos que lo usan se recalculan, con su semáforo nuevo.</p></article>
+        <article class="dolor" data-r><q>No sé cuánto me cuesta cada plato.</q><p><svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg>Escribes los ingredientes y los gramos de la receta. La calculadora te da el costo real, con la merma incluida.</p></article>
+        <article class="dolor" data-r><q>Vendo mucho y a fin de mes no me queda plata.</q><p><svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg>Lleno no es lo mismo que rentable. Cada plato carga su parte del arriendo, los sueldos y los gastos, y ves cuáles pierden plata.</p></article>
+        <article class="dolor" data-r><q>Le copio el precio al vecino.</q><p><svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg>Él tiene otro arriendo, otro proveedor y otra porción. Copiarle el precio es copiarle sus costos. Aquí calculas con los tuyos.</p></article>
+        <article class="dolor" data-r><q>Las apps de domicilio se comen mi margen.</q><p><svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg>El Módulo 3 te muestra lo que de verdad cobra la app y por qué el precio en la app no puede ser el del salón.</p></article>
+        <article class="dolor" data-r><q>No sé de Excel.</q><p><svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg>No hace falta. Escribes solo en las celdas amarillas y lo demás se calcula solo. Y tienes un tutorial en video, paso a paso.</p></article>
+      </div>
+    </div>
+
+    <div class="merma" data-r>
+      <div>
+        <h3>La merma no sale en la factura.</h3>
+        <p>Compras el pescado entero a US$5,50 el kilo, lo limpias y de 1.000 gramos te quedan 450. El kilo que llega al plato te cuesta más del doble. Si costeas el ceviche con el precio de compra, el plato nace perdiendo y no te enteras. La hoja «Medir merma» te lo calcula.</p>
+      </div>
+      <div class="ticket-sombra">
+        <div class="ticket imprime" data-ui>
+          <div class="tt">Comanda · Pescado entero</div>
+          <div class="l"><span>Precio del kilo</span><i></i><span>US$5,50</span></div>
+          <div class="l"><span>Peso comprado</span><i></i><span>1.000 g</span></div>
+          <div class="l"><span>Peso útil (filete)</span><i></i><span>450 g</span></div>
+          <div class="l"><span>Rendimiento</span><i></i><span>45 %</span></div>
+          <div class="sep"></div>
+          <div class="tot"><span>Kilo útil real</span><span>US$12,22</span></div>
+          <div class="pie-t">Ejemplo que trae la calculadora.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 4 · DEMO INTERACTIVA =============================== -->
+<section class="sec noche" id="gl-demo" aria-labelledby="gl-t-demo">
+  <div class="col">
+    <div class="cab">
+      <h2 id="gl-t-demo" data-r>Mueve el precio del tinto.</h2>
+      <p class="lead" data-r>Son los números reales de un ejemplo que trae la calculadora: un tinto (café negro) que, además del café y el azúcar, paga su parte del arriendo, los sueldos y los gastos.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="sim" data-r>
+        <div class="sim-cab">
+          <span class="sem r" id="gl-sem"><svg class="ico" aria-hidden="true"><use href="#gl-x"/></svg><span>Pierde plata</span></span>
+        </div>
+        <output class="sim-precio" id="gl-precio-out" for="gl-precio"><small>US$</small><span id="gl-precio-num">0,75</span></output>
+        <label for="gl-precio">Arrastra el punto para cambiar el precio de venta</label>
+        <div class="rango" id="gl-rango">
+          <div class="pista" aria-hidden="true"><i></i><b></b></div>
+          <input type="range" id="gl-precio" min="0.5" max="2.5" step="0.05" value="0.75" aria-describedby="gl-msg">
+          <div class="marcas" aria-hidden="true"><span style="left:0;transform:none">0,50</span><span class="min" id="gl-marca-min">1,80 mínimo</span><span style="left:100%;transform:translateX(-100%)">2,50</span></div>
+        </div>
+        <div class="atajos">
+          <button type="button" data-p="0.75" aria-pressed="true">Precio actual: 0,75</button>
+          <button type="button" data-p="1.80" aria-pressed="false">Mínimo: 1,80</button>
+        </div>
+
+        <div class="barra-costo" aria-hidden="true">
+          <div class="bc-ins" id="gl-bc-ins"></div><div class="bc-fij" id="gl-bc-fij"></div><div class="bc-gas" id="gl-bc-gas"></div>
+          <div class="bc-gan" id="gl-bc-gan"></div><div class="bc-per" id="gl-bc-per"></div><div class="bc-precio" id="gl-bc-precio"></div>
+        </div>
+        <div class="leyenda" aria-hidden="true"><span><i style="background:#e8a94f"></i>Insumos</span><span><i style="background:#7d90cb"></i>Costo fijo</span><span><i style="background:#aebbe2"></i>Gastos</span><span><i style="background:#62d394"></i>Te queda</span><span><i style="background:#ff8d76"></i>No alcanza</span></div>
+
+        <div class="ticket-sombra">
+          <div class="ticket" data-ui>
+            <div class="tt">Comanda · Tinto</div>
+            <div class="l"><span>Café y azúcar</span><i></i><span>US$0,22</span></div>
+            <div class="l"><span>Costo fijo</span><i></i><span>US$1,03</span></div>
+            <div class="l"><span>Gastos</span><i></i><span>US$0,47</span></div>
+            <div class="l"><span>Costo total por taza</span><i></i><span>US$1,72</span></div>
+            <div class="l"><span>Precio de venta</span><i></i><span id="gl-t-precio">US$0,75</span></div>
+            <div class="sep"></div>
+            <div class="tot r" id="gl-t-tot"><span id="gl-t-tot-l">Pierdes por taza</span><span id="gl-t-tot-v">−US$0,97</span></div>
+            <div class="timbre" id="gl-timbre" aria-hidden="true">SANO</div>
+          </div>
+        </div>
+        <p class="sim-msg r" id="gl-msg" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#gl-x"/></svg><span id="gl-msg-t">Este tinto pierde US$0,97 por cada uno que vendes: sube el precio o revisa la receta.</span></p>
+        <p class="nota">La misma cuenta que hace la hoja del tinto (sin impuesto, meta de insumos del 30 %). El mínimo sale en 1,80 porque la calculadora redondea los precios en dólares a 0,10. Con tus costos, tu número será otro.</p>
+      </div>
+
+      <div>
+        <h3 data-r style="color:#fff;margin-bottom:22px">Así decide el semáforo</h3>
+        <ul class="reglas">
+          <li data-r><span class="sem v"><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Sano</span><b>No pierde y los insumos están en tu meta.</b><span>La meta la pones tú; viene en 30 %.</span></li>
+          <li data-r><span class="sem a"><svg class="ico" aria-hidden="true"><use href="#gl-alerta"/></svg>Cuidado</span><b>Los insumos pasan tu meta.</b><span>Hasta 35 % del precio: te da el precio sugerido.</span></li>
+          <li data-r><span class="sem r"><svg class="ico" aria-hidden="true"><use href="#gl-x"/></svg>Pierde plata</span><b>El precio no cubre lo que cuesta.</b><span>Te dice cuánto pierdes por cada uno y el mínimo para no perder.</span></li>
+        </ul>
+        <figure data-r>
+          <div class="ventana">
+            <div class="bv"><i></i><i></i><i></i><span>Calculadora_de_Costos_GastroLatam_v2.1.xlsx</span></div>
+            <img src="https://static-public.pages.hotmart.com/uploads/media/file/11027586/captura-ceviche.webp" width="1264" height="783" alt="Captura real de la calculadora: hoja del ceviche de pescado con el semáforo en amarillo, el precio sugerido y el mínimo para no perder" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Captura real: la hoja del ceviche, en amarillo, con su precio sugerido y su mínimo para no perder.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="demo-cta" data-r>
+      <div class="compra">
+        <a class="cta" href="https://pay.hotmart.com/S108900889J?checkoutMode=10">Quiero calcular mis platos <svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg></a>
+        <div class="precio-l"><b>US$10</b>pago único</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 5 · LO QUE RECIBES =============================== -->
+<section class="sec hueso claro" aria-labelledby="gl-t-recibes">
+  <div class="col">
+    <div class="cab">
+      <h2 id="gl-t-recibes" data-r>No es solo un Excel.</h2>
+      <p class="lead" data-r>Una herramienta, un programa que la usa en cada lección, videos que te la explican y alguien a quien escribirle si te trabas.</p>
+    </div>
+
+    <article class="pieza" data-r>
+      <div>
+        <h3>Calculadora de Costos Gastronómicos v2.1</h3>
+        <p>Archivo de Excel sin macros. Escribes en las celdas amarillas y ella hace las cuentas.</p>
+        <ul class="funciones">
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>30 platos</b>, cada uno con su semáforo: sano, cuidado o pierde plata.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>Precio sugerido</b> y <b>mínimo para no perder</b> de cada plato.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>Merma:</b> la hoja «Medir merma» y el % aprovechable de cada insumo.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>Costos fijos y gastos</b> repartidos en cada plato: arriendo, sueldos, servicios.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>«Mi carta de un vistazo»:</b> precio, insumos, food cost y ganancia de todos tus platos.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>Meta de costo ajustable</b> e <b>impuesto incluido</b> según tu país.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>Torta del costo, alérgenos, foto y pasos</b> de cada receta.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span><b>País y moneda</b> a elegir:<span class="monedas"><span>USD</span><span>MXN</span><span>COP</span><span>PEN</span><span>CLP</span></span></span></li>
+        </ul>
+        <div class="dispositivos">
+          <span><svg class="ico" aria-hidden="true"><use href="#gl-pc"/></svg>Computador</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#gl-cel"/></svg>App de Excel en el celular</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#gl-hoja"/></svg>Google Sheets</span>
+        </div>
+      </div>
+      <figure>
+        <div class="ventana">
+          <div class="bv"><i></i><i></i><i></i><span>Portada · Mi carta de un vistazo</span></div>
+          <img src="https://static-public.pages.hotmart.com/uploads/media/file/11027575/captura-portada.webp" width="900" height="415" alt="Captura real de la portada de la calculadora: ajustes del negocio, país y moneda, y la tabla «Mi carta de un vistazo» con el estado de cada plato" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Captura real de la portada: tus ajustes, tu país y moneda, y el semáforo de cada plato.</figcaption>
+      </figure>
+    </article>
+
+    <div class="dos">
+      <article class="bloque" data-r>
+        <h3>Kit del Negocio Rentable</h3>
+        <p>Cinco PDF en tamaño A5, para leer en el celular. Cada lección termina con un ejercicio en tu calculadora.</p>
+        <ol class="modulos">
+          <li><span class="m">M0</span><b>Arranque</b><span>Tu calculadora funcionando hoy.</span></li>
+          <li><span class="m">M1</span><b>Tus números</b><span>Lo que de verdad te cuesta cada plato.</span></li>
+          <li><span class="m">M2</span><b>Precio y carta</b><span>Cobra lo que vale, no lo que cobra el vecino.</span></li>
+          <li><span class="m">M3</span><b>Delivery y canal propio</b><span>La app te trae el cliente. Quédatelo tú.</span></li>
+          <li><span class="m">M4</span><b>Crecer sin quebrar</b><span>Crece cuando los números te dejen.</span></li>
+        </ol>
+      </article>
+      <article class="bloque" data-r style="--d:70ms">
+        <h3>Tutorial en video, por capítulos</h3>
+        <p>La calculadora explicada de principio a fin en 11 minutos y 49 segundos.</p>
+        <div class="mini-video"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027574/tutorial.webp" width="640" height="360" alt="Portada del tutorial en video: tu calculadora, funcionando, en 8 capítulos" loading="lazy" decoding="async"><span class="dur">11:49</span></div>
+        <ol class="capitulos">
+          <li>Bienvenida</li><li>La portada</li><li>Base de ingredientes</li><li>Medir merma</li>
+          <li>Costos fijos y gastos</li><li>Armar un plato</li><li>Leer los resultados y decidir</li><li>Celular, Google Sheets y si algo no cuadra</li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="tres" data-r>
+      <div>
+        <h3>8 videos de preguntas frecuentes</h3>
+        <p>Respuestas cortas a lo que más se pregunta.</p>
+        <div class="preguntas-v"><span>Descargar y abrir</span><span>Celular y Sheets</span><span>Cambiar la moneda</span><span>Qué celdas lleno</span><span>Agregar un ingrediente</span><span>El semáforo</span><span>Costos y gastos</span><span>La foto del plato</span></div>
+      </div>
+      <div>
+        <h3>Acceso inmediato en Hotmart</h3>
+        <p>Apenas se aprueba el pago te llega un correo con el acceso. Descargas la calculadora y los PDF y ves los videos cuando quieras. Si mejoramos la versión 2.1, la descargas de nuevo sin pagar.</p>
+      </div>
+      <div>
+        <h3>Dudas puntuales por WhatsApp</h3>
+        <p>Todo se explica dentro de Hotmart. Si después te queda una duda puntual, nos escribes y el chat se abre con el mensaje ya escrito.</p>
+        <a class="wa" href="https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#gl-wa"/></svg>Escríbenos</a>
+      </div>
+    </div>
+
+    <article class="extra" data-r>
+      <div>
+        <h3>Guías por tipo de negocio <span>+ US$5</span></h3>
+        <p>Extra opcional en la página de pago. Si tienes cafetería, hamburguesería o bar, o haces tus propias salsas, marca la casilla y te llevas las cuatro guías del Módulo 5. Si no la marcas, no se cobra.</p>
+      </div>
+      <div class="guias">
+        <div class="guia"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027573/guia-barista.webp" width="360" height="510" alt="Portada de la guía Barista Rentable" loading="lazy" decoding="async"><b>Barista Rentable</b><span>Cuánto te cuesta cada taza y a cuánto venderla.</span></div>
+        <div class="guia"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027576/guia-hamburgueseria.webp" width="360" height="510" alt="Portada de la guía Hamburguesería Rentable" loading="lazy" decoding="async"><b>Hamburguesería Rentable</b><span>Ocho hamburguesas costeadas al gramo, con 71 °C en el centro.</span></div>
+        <div class="guia"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027577/guia-salsas.webp" width="360" height="510" alt="Portada de la guía Salsas Seguras y Rentables" loading="lazy" decoding="async"><b>Salsas Seguras y Rentables</b><span>Doce salsas con su costo, cuántos días duran y sus alérgenos.</span></div>
+        <div class="guia"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027578/guia-cocteleria.webp" width="360" height="510" alt="Portada de la guía Coctelería Rentable" loading="lazy" decoding="async"><b>Coctelería Rentable</b><span>Cuánto te cuesta cada trago y si la botella rindió.</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- =============================== 6 · PARA QUIÉN =============================== -->
+<section class="sec noche2" aria-labelledby="gl-t-quien">
+  <div class="col">
+    <div class="cab">
+      <h2 id="gl-t-quien" data-r>Si vendes comida, te sirve.</h2>
+      <p class="lead" data-r>Cada hoja es un producto: un plato, una bebida, un trago o un postre. La meta de costo la ajustas según tu negocio.</p>
+    </div>
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-in">
+        <span>Restaurantes</span><span>Cafeterías</span><span>Bares</span><span>Food trucks</span><span>Dark kitchens</span><span>Hamburgueserías</span><span>Pizzerías</span><span>Panaderías</span><span>Cevicherías</span><span>Taquerías</span><span>Comida casera</span>
+        <span class="dup">Restaurantes</span><span class="dup">Cafeterías</span><span class="dup">Bares</span><span class="dup">Food trucks</span><span class="dup">Dark kitchens</span><span class="dup">Hamburgueserías</span><span class="dup">Pizzerías</span><span class="dup">Panaderías</span><span class="dup">Cevicherías</span><span class="dup">Taquerías</span><span class="dup">Comida casera</span>
+      </div>
+    </div>
+    <div class="mosaico">
+      <figure class="negocio grande" data-r><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027580/quien-restaurante.webp" width="600" height="771" alt="Salón de restaurante lleno con meseros sirviendo" loading="lazy" decoding="async"><figcaption><b>Restaurantes</b><span>Toda tu carta con semáforo, en una pantalla.</span></figcaption></figure>
+      <figure class="negocio" data-r style="--d:70ms"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027579/quien-cafeteria.webp" width="600" height="771" alt="Barista sirviendo café en la máquina de espresso" loading="lazy" decoding="async"><figcaption><b>Cafeterías</b><span>El costo real de cada taza.</span></figcaption></figure>
+      <figure class="negocio" data-r style="--d:140ms"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027583/quien-bar.webp" width="600" height="771" alt="Bartender preparando un coctel en la barra" loading="lazy" decoding="async"><figcaption><b>Bares</b><span>Tragos, picadas y cocteles.</span></figcaption></figure>
+      <figure class="negocio" data-r><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027584/quien-hamburgueseria.webp" width="600" height="771" alt="Hamburguesa con papas fritas sobre una mesa de madera" loading="lazy" decoding="async"><figcaption><b>Hamburgueserías</b><span>Pan, carne, salsas y empaque.</span></figcaption></figure>
+      <figure class="negocio" data-r style="--d:70ms"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027582/quien-cocina-oculta.webp" width="600" height="771" alt="Empaques de domicilio listos para entregar" loading="lazy" decoding="async"><figcaption><b>Cocinas ocultas</b><span>Dark kitchens y domicilios.</span></figcaption></figure>
+      <figure class="negocio" data-r style="--d:140ms"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027581/quien-comida-al-paso.webp" width="600" height="771" alt="Pequeño local de comida en una calle de barrio" loading="lazy" decoding="async"><figcaption><b>Food trucks</b><span>Y comida al paso.</span></figcaption></figure>
+    </div>
+    <p class="paises" data-r>Pensada para dueños en México, Colombia, Perú, Chile, Ecuador y el resto de Latinoamérica: trabajas en tu moneda, con tus precios.</p>
+
+    <div class="si-no">
+      <div class="quien si" data-r>
+        <h3>Es para ti si…</h3>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span>Tienes o administras un restaurante, cafetería, bar, food truck o cocina oculta.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span>Pones los precios a ojo o mirando a la competencia.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span>Vendes en apps de domicilio y no sabes cuánto te queda de verdad.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg><span>Quieres saber cuánto te cuesta cada plato antes de subir o bajar un precio.</span></li>
+        </ul>
+      </div>
+      <div class="quien no" data-r style="--d:70ms">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-x"/></svg><span>Buscas un programa de caja o de inventario conectado a tu punto de venta. Esto es una calculadora en Excel.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-x"/></svg><span>Esperas que alguien haga los números por ti. Tú escribes tus costos; la calculadora hace las cuentas.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#gl-x"/></svg><span>Buscas una fórmula que garantice ganancias. Nadie puede prometerte eso. Lo que te damos es la cuenta clara para que decidas tú.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 7 · CÓMO FUNCIONA =============================== -->
+<section class="sec claro" aria-labelledby="gl-t-como">
+  <div class="col">
+    <div class="cab">
+      <h2 id="gl-t-como" data-r>Tres pasos, sin saber Excel.</h2>
+      <p class="lead" data-r>Si sabes escribir un número en el celular, puedes usarla. No hay fórmulas que tocar.</p>
+    </div>
+    <ol class="pasos">
+      <li class="paso" data-r><h3>Compra y entra</h3><p>Pagas US$10 en Hotmart y te llega un correo con el acceso. Descargas la calculadora y la abres en el computador, el celular o Google Sheets.</p></li>
+      <li class="paso" data-r style="--d:80ms"><h3>Escribe en las celdas amarillas</h3><p>Tus ingredientes con el precio de tu factura, tus costos y gastos del mes, y los gramos de cada plato. Lo demás se calcula solo.</p></li>
+      <li class="paso" data-r style="--d:160ms"><h3>Lee el semáforo y decide</h3><p>Sano, cuidado o pierde plata, con el precio sugerido y el mínimo para no perder al lado. La decisión es tuya.</p></li>
+    </ol>
+    <div class="primer" id="gl-primer" data-r>
+      <div class="flip" aria-hidden="true">
+        <span class="sem r"><svg class="ico"><use href="#gl-x"/></svg>Pierde plata</span>
+        <span class="sem v"><svg class="ico"><use href="#gl-check"/></svg>Sano</span>
+      </div>
+      <p><b>Tu primer ejercicio dura cinco minutos:</b> pasar el tinto de rojo a verde. El Módulo 0 te lleva de la mano, con capturas de cada paso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 8 · HISTORIA Y PRUEBA SOCIAL =============================== -->
+<section class="sec noche historia" aria-labelledby="gl-t-historia">
+  <div class="col">
+    <div class="historia-grid">
+      <div class="historia-foto" data-r><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027588/historia.webp" width="896" height="1152" alt="Dueño de bar trabajando en la barra de noche" loading="lazy" decoding="async"></div>
+      <div>
+        <h2 id="gl-t-historia" data-r>Nació en nuestros propios bares.</h2>
+        <p data-r>Necesitábamos saber cuánto nos costaba cada plato y cada trago, y no encontramos nada simple. Así que la hicimos nosotros. <b>Fuimos nuestros primeros clientes.</b></p>
+        <p data-r>Después la empezamos a vender a otros dueños. El programa es lo que nos hubiera gustado leer el primer día.</p>
+        <div class="cifra" data-r><b id="gl-cifra" data-fin="500">+500</b><span>calculadoras<br>vendidas</span></div>
+        <p class="firma">El equipo de GastroLatam</p>
+      </div>
+    </div>
+    <div class="voces">
+      <figure class="voz" data-r><blockquote>«Yo la adquirí, es genial, muy práctica»</blockquote><figcaption>Comentario real de un cliente en Instagram, enero de 2026</figcaption></figure>
+      <figure class="voz" data-r style="--d:80ms"><blockquote>«Super recomendados... Muy buena herramienta»</blockquote><figcaption>Comentario real de un cliente en Instagram, enero de 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 9 · PRECIO + GARANTÍA =============================== -->
+<section class="sec hueso claro precio" aria-labelledby="gl-t-precio">
+  <div class="col">
+    <div class="cab" style="text-align:center">
+      <h2 id="gl-t-precio" data-r>Todo esto, en un solo pago.</h2>
+    </div>
+    <div class="precio-grid">
+      <div class="ticket-sombra">
+        <div class="ticket imprime" data-ui>
+          <div class="tt">Comanda · Lo que te llevas</div>
+          <div class="l"><span>Calculadora de Costos v2.1</span><i></i><span class="ok"><svg class="ico" aria-label="incluido"><use href="#gl-check"/></svg></span></div>
+          <div class="l"><span>30 platos con semáforo</span><i></i><span class="ok"><svg class="ico" aria-label="incluido"><use href="#gl-check"/></svg></span></div>
+          <div class="l"><span>Programa M0 a M4 (5 PDF)</span><i></i><span class="ok"><svg class="ico" aria-label="incluido"><use href="#gl-check"/></svg></span></div>
+          <div class="l"><span>Tutorial en video, 8 capítulos</span><i></i><span class="ok"><svg class="ico" aria-label="incluido"><use href="#gl-check"/></svg></span></div>
+          <div class="l"><span>8 videos de preguntas</span><i></i><span class="ok"><svg class="ico" aria-label="incluido"><use href="#gl-check"/></svg></span></div>
+          <div class="l"><span>Soporte por WhatsApp</span><i></i><span class="ok"><svg class="ico" aria-label="incluido"><use href="#gl-check"/></svg></span></div>
+          <div class="l"><span>Garantía</span><i></i><span class="ok">7 días</span></div>
+          <div class="sep"></div>
+          <div class="tot"><span>Pago único<small>sin mensualidades</small></span><span>US$10</span></div>
+          <div class="pie-t">El pago lo procesa Hotmart.</div>
+        </div>
+      </div>
+      <div class="comprar" data-r>
+        <a class="cta" href="https://pay.hotmart.com/S108900889J?checkoutMode=10">Quiero mi calculadora <svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg></a>
+        <div class="seguro">
+          <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Pago seguro con Hotmart</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#gl-check"/></svg>Acceso inmediato</span>
+        </div>
+        <p class="bump-nota"><b>¿Cafetería, hamburguesería o bar?</b> En la página de pago puedes sumar las 4 guías por tipo de negocio por +US$5. Es opcional: si no marcas la casilla, no se cobra.</p>
+        <div class="garantia">
+          <div class="gsello"><b>7</b><span>días de<br>garantía</span></div>
+          <div>
+            <h3>Pruébala 7 días.</h3>
+            <p>Ábrela con tus números y haz el ejercicio del tinto. Si no es para ti, pides el reembolso desde tu cuenta de Hotmart y te devuelven el 100 %. No tienes que convencer a nadie.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 10 · PREGUNTAS FRECUENTES =============================== -->
+<section class="sec claro" aria-labelledby="gl-t-faq">
+  <div class="col faq-grid">
+    <div class="cab">
+      <h2 id="gl-t-faq" data-r>Preguntas antes de comprar.</h2>
+      <p class="lead" data-r>Si te queda otra, el Módulo 0 trae sus propias preguntas frecuentes y el soporte por WhatsApp está para lo puntual.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>¿Funciona en el celular?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Sí. Es un archivo de Excel (.xlsx): lo abres con la app de Excel del celular o en Google Sheets. Para llenar tu carta la primera vez es más cómodo un computador; para consultar y ajustar precios, el celular alcanza.</p></div></details>
+      <details><summary>¿Necesito saber Excel?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>No. Escribes solo en las celdas amarillas y la calculadora hace las cuentas. El Módulo 0 te muestra cada paso con capturas y el tutorial en video te lo explica en 8 capítulos.</p></div></details>
+      <details><summary>¿Sirve en Google Sheets?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Sí. Súbela a tu Google Drive y ábrela con Google Sheets. No tiene macros, así que no hay nada que activar.</p></div></details>
+      <details><summary>¿Sirve con la moneda y los impuestos de mi país?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Sí. En la portada eliges tu país y moneda: dólar (USD), peso mexicano (MXN), peso colombiano (COP), sol peruano (PEN) o peso chileno (CLP); Ecuador trabaja en dólares. Los platos de ejemplo vienen en dólares: si eliges otra moneda, cambia esos precios por los tuyos.</p><p>El impuesto que ya va incluido en tu precio lo configuras tú: por ejemplo, Colombia 19 % (u 8 % de impoconsumo), México 16 %, Chile 19 % y Ecuador 15 %. En Perú, confirma tu tasa con tu contador. Si no cobras impuesto, pones 0 %.</p></div></details>
+      <details><summary>¿Cómo y cuándo me llega?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Apenas se aprueba tu pago, Hotmart te envía un correo con el acceso. Entras al área de miembros, descargas la calculadora y los PDF y ves los videos. Si pagas en efectivo o por transferencia, el acceso llega cuando el pago se confirma.</p></div></details>
+      <details><summary>¿Qué videos trae?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Un tutorial de 11:49 dividido en 8 capítulos, desde la bienvenida hasta leer los resultados y decidir, y 8 videos cortos de preguntas frecuentes: descargar y abrir, celular y Google Sheets, cambiar la moneda, qué celdas llenar, agregar un ingrediente, el semáforo, costos y gastos, y la foto del plato.</p></div></details>
+      <details><summary>¿Es una suscripción?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>No. Pagas una sola vez US$10. Si corregimos o mejoramos la versión 2.1, subimos el archivo nuevo al área de miembros y lo descargas sin pagar de nuevo.</p></div></details>
+      <details><summary>¿Sirve para cafetería, bar o food truck?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Sí. Cada hoja es un producto: un plato, una bebida, un trago o un postre. Trae 30 hojas y la meta de costo la ajustas según tu negocio. Si quieres guías específicas, en la página de pago puedes sumar las guías por tipo de negocio (+US$5).</p></div></details>
+      <details><summary>¿Y si tengo una duda?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Todo está explicado dentro del área de miembros de Hotmart. Empieza por el Módulo 0, la guía de arranque. Si después te queda una duda puntual, escríbenos por WhatsApp; el botón abre el chat con un mensaje ya escrito.</p><p><a class="wa" href="https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#gl-wa"/></svg>Escríbenos por WhatsApp</a></p></div></details>
+      <details><summary>¿Y si no me sirve?<span class="mas"><svg class="ico" aria-hidden="true"><use href="#gl-mas"/></svg></span></summary><div class="resp"><p>Tienes 7 días de garantía. Pides el reembolso en Hotmart y te devuelven el 100 % de lo que pagaste.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 11 · CIERRE =============================== -->
+<section class="sec noche cierre" id="gl-cierre" aria-labelledby="gl-t-cierre">
+  <div class="cierre-foto" aria-hidden="true"><img src="https://static-public.pages.hotmart.com/uploads/media/file/11027587/cierre.webp" width="896" height="1152" alt="" loading="lazy" decoding="async"></div>
+  <div class="col">
+    <h2 id="gl-t-cierre" data-r>Tus costos, <em>tu precio.</em></h2>
+    <p class="lead" data-r>Copiarle el precio al vecino es copiarle sus costos. Calculadora + Kit del Negocio Rentable + tutorial en video, por US$10, con acceso inmediato y 7 días para probarla.</p>
+    <div class="compra" data-r>
+      <a class="cta" href="https://pay.hotmart.com/S108900889J?checkoutMode=10">Quiero mi calculadora <svg class="ico" aria-hidden="true"><use href="#gl-flecha"/></svg></a>
+      <div class="precio-l"><b>US$10</b>pago único · garantía de 7 días</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="col">
+    <div class="grande" aria-hidden="true">Gastro<span>Latam</span></div>
+    <p>Las cifras de esta página son los datos de ejemplo que trae la calculadora. Tus resultados dependen de tus costos y de tus decisiones.</p>
+    <p>Pago procesado por Hotmart. Garantía de 7 días según las condiciones de Hotmart.</p>
+    <p>Soporte: todo se explica dentro de Hotmart. Para dudas puntuales, WhatsApp.</p>
+    <div><a class="wa" href="https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#gl-wa"/></svg>Soporte por WhatsApp</a></div>
+  </div>
+</footer>
+
+<!-- botón de compra flotante: aparece al pasar el encabezado -->
+<div class="flota" id="gl-flota">
+  <div class="fp"><b>US$10</b><span>Pago único · 7 días de garantía</span></div>
+  <a class="cta" href="https://pay.hotmart.com/S108900889J?checkoutMode=10" tabindex="-1">Quiero mi calculadora</a>
+</div>
+
+</div><!-- /gl-in -->
+
+<script>
+(function () {
+  'use strict';
+  var raiz = document.getElementById('gl-venta');
+  if (!raiz) return;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 1) Link de pago de Hotmart. TODOS los botones de compra (a.cta) usan esta constante.
+  var LINK_PAGO = 'https://pay.hotmart.com/S108900889J?checkoutMode=10';
+  // 2) Link de soporte por WhatsApp. Todos los botones .wa lo usan.
+  var LINK_WHATSAPP = 'https://wa.me/573115751011?text=Hola%2C%20compr%C3%A9%20la%20Calculadora%20de%20Costos%20de%20GastroLatam%20en%20Hotmart%20y%20tengo%20una%20duda%20puntual%3A%20';
+
+  // Origen de la venta: ?src=igbio (o ?sck=igbio) pasa al link de pago como &sck=igbio.
+  var q = new URLSearchParams(location.search), origen = q.get('sck') || q.get('src');
+  var url = LINK_PAGO;
+  if (origen && !/[?&]sck=/.test(url)) url += (url.indexOf('?') < 0 ? '?' : '&') + 'sck=' + encodeURIComponent(origen);
+  raiz.querySelectorAll('a.cta').forEach(function (a) { a.href = url; });
+  raiz.querySelectorAll('a.wa').forEach(function (a) { a.href = LINK_WHATSAPP; a.target = '_blank'; a.rel = 'noopener'; });
+
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hayIO = 'IntersectionObserver' in window;
+  var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var gin = raiz.querySelector('.gl-in');
+
+  // ===== Entradas: solo se esconde lo que nace bajo el borde de la pantalla; lo visible nunca parpadea =====
+  if (hayIO && !quieto) {
+    gin.classList.add('js');
+    var abajo = window.innerHeight * 0.92;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.remove('pre'); io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    raiz.querySelectorAll('[data-r], .imprime').forEach(function (el) {
+      if (el.getBoundingClientRect().top > abajo) { el.classList.add('pre'); io.observe(el); }
+    });
+    // escalonado automático: dentro de cada sección, cada elemento sale 70 ms después del anterior (máx. 280 ms)
+    raiz.querySelectorAll('.sec, .hero').forEach(function (s) {
+      var n = 0;
+      s.querySelectorAll('[data-r]').forEach(function (el) {
+        if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', Math.min(n * 70, 280) + 'ms');
+        n++;
+      });
+    });
+  }
+
+  // ===== Contador +500 (llega a 500 y se queda ahí) =====
+  var cifra = $('gl-cifra');
+  if (cifra && hayIO && !quieto) {
+    var fin = +cifra.getAttribute('data-fin');
+    var ioc = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      ioc.disconnect();
+      var t0 = performance.now(), dur = 1500;
+      (function paso(t) {
+        var k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 4);
+        cifra.textContent = '+' + Math.round(fin * e);
+        if (k < 1) requestAnimationFrame(paso);
+      })(t0);
+    }, { threshold: .6 });
+    if (cifra.getBoundingClientRect().top > window.innerHeight) { cifra.textContent = '+0'; ioc.observe(cifra); }
+  }
+
+  // ===== «Tu primer ejercicio»: la ficha pasa de rojo a verde al verla =====
+  var primer = $('gl-primer');
+  if (primer && hayIO) {
+    var iop = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; iop.disconnect();
+      setTimeout(function () { primer.classList.add('verde'); }, quieto ? 0 : 700);
+    }, { threshold: .8 });
+    iop.observe(primer);
+  }
+
+  // ===== Videos: póster + botón de play grande; nada se descarga hasta tocar play =====
+  raiz.querySelectorAll('.reproductor').forEach(function (r) {
+    var v = r.querySelector('video'), b = r.querySelector('.play');
+    b.addEventListener('click', function () {
+      raiz.querySelectorAll('.reproductor video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+      r.classList.add('sonando'); v.controls = true;
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+    v.addEventListener('ended', function () { r.classList.remove('sonando'); v.controls = false; });
+  });
+
+  // ===== Ticket del hero: inclinación 3D sutil que sigue al mouse, con inercia =====
+  var inclina = raiz.querySelector('.hero-ticket .inclina'), hero = raiz.querySelector('.hero');
+  if (inclina && conMouse && !quieto) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, corriendo = false;
+    var mover = function () {
+      cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+      inclina.style.setProperty('--ry', cx.toFixed(2) + 'deg'); inclina.style.setProperty('--rx', cy.toFixed(2) + 'deg');
+      if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) requestAnimationFrame(mover); else corriendo = false;
+    };
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 14; ty = -((e.clientY - r.top) / r.height - 0.5) * 10;
+      if (!corriendo) { corriendo = true; requestAnimationFrame(mover); }
+    });
+    hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!corriendo) { corriendo = true; requestAnimationFrame(mover); } });
+  }
+
+  // ===== Simulador del tinto: misma lógica que la hoja «Plato 3» de la calculadora v2.1 =====
+  // Insumos 0,2188 · costo fijo 1,0305 · gastos 0,4718 · meta de insumos 30 % · amarillo hasta 35 % · sin impuesto
+  var INS = 0.2188, FIJ = 1.0305164319, GAS = 0.4718309859, META = 0.30, AMAR = 0.35, MAX = 2.5, MIN = 0.5;
+  var COSTO = INS + FIJ + GAS;
+  var inp = $('gl-precio');
+  function f2(n) { return (Math.round(Math.abs(n) * 100) / 100).toFixed(2).replace('.', ','); }
+  function fr(v) { return (v - MIN) / (MAX - MIN); }
+  if (inp) {
+    var rango = $('gl-rango'), pista = rango.querySelector('.pista');
+    // la pista va de un extremo del punto al otro: el corte rojo/verde cae justo en el costo total
+    rango.style.setProperty('--corte', fr(COSTO).toFixed(4));
+    rango.querySelector('.pista i').style.transform = 'scaleX(' + fr(COSTO).toFixed(4) + ')';
+    $('gl-marca-min').style.left = (fr(1.8) * 100) + '%';
+    var w = function (v) { return (v / MAX * 100) + '%'; };
+    $('gl-bc-ins').style.width = w(INS);
+    $('gl-bc-fij').style.width = w(FIJ); $('gl-bc-fij').style.transform = 'translateX(' + (INS / FIJ * 100) + '%)';
+    $('gl-bc-gas').style.width = w(GAS); $('gl-bc-gas').style.transform = 'translateX(' + ((INS + FIJ) / GAS * 100) + '%)';
+    $('gl-bc-gan').style.left = w(COSTO); $('gl-bc-gan').style.width = w(MAX - COSTO);
+    $('gl-bc-per').style.width = w(COSTO);
+
+    var semEl = $('gl-sem'), totEl = $('gl-t-tot'), msgEl = $('gl-msg'), timbre = $('gl-timbre');
+    var numEl = $('gl-precio-num'), mostrado = 0.75, anim = 0, estadoPrev = 'r';
+    var usar = function (svg, id) { svg.querySelector('use').setAttribute('href', id); };
+    var tween = function (desde, hasta) {
+      cancelAnimationFrame(anim);
+      if (quieto) { numEl.textContent = f2(hasta); mostrado = hasta; return; }
+      var t0 = performance.now(), dur = 220;
+      (function paso(t) {
+        var k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+        mostrado = desde + (hasta - desde) * e; numEl.textContent = f2(mostrado);
+        if (k < 1) anim = requestAnimationFrame(paso);
+      })(t0);
+    };
+    var pintar = function (p, porUsuario) {
+      var g = p - COSTO, fc = INS / p, cls, estado, txt;
+      if (g < 0) { cls = 'r'; estado = 'Pierde plata'; txt = 'Este tinto pierde US$' + f2(g) + ' por cada uno que vendes: sube el precio o revisa la receta.'; }
+      else if (fc <= META) { cls = 'v'; estado = 'Sano'; txt = 'Sano: los insumos son el ' + Math.round(fc * 100) + ' % del precio y te deja US$' + f2(g) + ' por taza. Verde no es rico: es que dejaste de perder.'; }
+      else if (fc <= AMAR) { cls = 'a'; estado = 'Cuidado'; txt = 'Cuidado: los insumos son el ' + Math.round(fc * 100) + ' % del precio.'; }
+      else { cls = 'r'; estado = 'Revisar'; txt = 'Revisar: los insumos son el ' + Math.round(fc * 100) + ' % del precio.'; }
+      semEl.className = 'sem ' + cls; semEl.querySelector('span').textContent = estado;
+      usar(semEl.querySelector('svg'), cls === 'v' ? '#gl-check' : cls === 'a' ? '#gl-alerta' : '#gl-x');
+      tween(mostrado, p);
+      $('gl-t-precio').textContent = 'US$' + f2(p);
+      totEl.className = 'tot ' + (g < 0 ? 'r' : 'v');
+      $('gl-t-tot-l').textContent = g < 0 ? 'Pierdes por taza' : 'Te deja por taza';
+      $('gl-t-tot-v').textContent = (g < 0 ? '−' : '+') + 'US$' + f2(g);
+      msgEl.className = 'sim-msg ' + (cls === 'v' ? 'v' : 'r'); $('gl-msg-t').textContent = txt;
+      usar(msgEl.querySelector('svg'), cls === 'v' ? '#gl-check' : '#gl-x');
+      // al cruzar entre perder y no perder: la línea del total se re-imprime y aparece o se va el sello
+      var ahora = g < 0 ? 'r' : 'v';
+      if (ahora !== estadoPrev) {
+        if (!quieto) { totEl.classList.remove('reimprime'); void totEl.offsetWidth; totEl.classList.add('reimprime'); }
+        if (ahora === 'v' && porUsuario && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+        estadoPrev = ahora;
+      }
+      timbre.classList.toggle('ver', ahora === 'v');
+      // pista y barra (transform, sin tocar el layout)
+      rango.querySelector('.pista b').style.transform = 'scaleX(' + (1 - fr(p)).toFixed(4) + ')';
+      $('gl-bc-precio').style.transform = 'translateX(' + w(p) + ')';
+      $('gl-bc-gan').style.transform = 'scaleX(' + (g > 0 ? g / (MAX - COSTO) : 0).toFixed(4) + ')';
+      $('gl-bc-per').style.transform = 'scaleX(' + (g < 0 ? -g / COSTO : 0).toFixed(4) + ')';
+      inp.setAttribute('aria-valuetext', 'US$' + f2(p) + ', ' + estado.toLowerCase());
+      raiz.querySelectorAll('.atajos button').forEach(function (b) { b.setAttribute('aria-pressed', Math.abs(+b.getAttribute('data-p') - p) < 0.001 ? 'true' : 'false'); });
+    };
+    var tocado = false;
+    inp.addEventListener('input', function () { tocado = true; pintar(+inp.value, true); });
+    raiz.querySelectorAll('.atajos button').forEach(function (b) {
+      b.addEventListener('click', function () { tocado = true; inp.value = b.getAttribute('data-p'); pintar(+inp.value, true); });
+    });
+    pintar(+inp.value, false);
+
+    // Demostración automática una sola vez: de 0,75 a 1,80 cuando el simulador entra en pantalla
+    if (hayIO && !quieto) {
+      var iod = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        iod.disconnect();
+        setTimeout(function () {
+          if (tocado) return;
+          var a = 0.75, b = 1.80, t0 = performance.now(), dur = 1700, ult = -1;
+          (function paso(t) {
+            if (tocado) return;
+            var k = Math.max(0, Math.min(1, (t - t0) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            var v = Math.round((a + (b - a) * e) * 20) / 20;
+            if (v !== ult) { inp.value = v; pintar(v, false); ult = v; }
+            if (k < 1) requestAnimationFrame(paso);
+          })(performance.now());
+        }, 800);
+      }, { threshold: .5 });
+      iod.observe(inp);
+    }
+  }
+
+  // ===== Botón flotante: aparece al pasar el encabezado y se esconde en el precio, el cierre y el pie =====
+  var flota = $('gl-flota');
+  if (flota && hero && hayIO) {
+    var heroFuera = false, vistos = [];
+    var act = function () { var v = heroFuera && vistos.length === 0; flota.classList.toggle('ver', v); flota.querySelector('a').tabIndex = v ? 0 : -1; };
+    new IntersectionObserver(function (es) { heroFuera = !es[0].isIntersecting; act(); }).observe(hero);
+    var ioz = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = vistos.indexOf(e.target);
+        if (e.isIntersecting && i < 0) vistos.push(e.target);
+        if (!e.isIntersecting && i >= 0) vistos.splice(i, 1);
+      });
+      act();
+    }, { threshold: .15 });
+    raiz.querySelectorAll('.precio .comprar, #gl-cierre, .pie').forEach(function (el) { ioz.observe(el); });
+  }
+})();
+</script>
+</div>
